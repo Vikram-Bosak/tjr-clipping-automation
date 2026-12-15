@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T11:58:00+00:00",
+  "generated_at": "2026-12-15T12:30:26+00:00",
   "campaign": {
     "name": "TJR Reach Clipping Campaign",
     "campaign_url": "https://reachclipping.com/TJR",
@@ -7,8 +7,18 @@
     "cpm_rate_usd": 0.5,
     "min_view_requirement": 5000,
     "submission_window_minutes": 30,
-    "target_countries": ["US", "CA", "AU", "UK", "NZ"],
-    "allowed_platforms": ["youtube_shorts", "tiktok", "instagram_reels"]
+    "target_countries": [
+      "US",
+      "CA",
+      "AU",
+      "UK",
+      "NZ"
+    ],
+    "allowed_platforms": [
+      "youtube_shorts",
+      "tiktok",
+      "instagram_reels"
+    ]
   },
   "sources": [
     {
@@ -30,20 +40,69 @@
     "total_dry_run": 0,
     "total_views": 0,
     "mvr_eligible_count": 0,
-    "estimated_earnings_usd": 0.0,
-    "total_runs": 0,
-    "last_run_status": "never_run",
-    "last_run_at": null
+    "estimated_earnings_usd": 0,
+    "total_runs": 1,
+    "last_run_status": "no_new_videos",
+    "last_run_at": "2026-12-15T12:30:26+00:00"
   },
   "pipeline_stages": {
-    "discovery": { "status": "idle", "detail": "Waiting for first GitHub Actions run" },
-    "download": { "status": "idle", "detail": "Waiting for source video" },
-    "scoring": { "status": "idle", "detail": "Waiting for transcript & audio" },
-    "compliance": { "status": "idle", "detail": "TJR rules validator ready" },
-    "editing": { "status": "idle", "detail": "9:16 FFmpeg renderer ready" },
-    "storage": { "status": "idle", "detail": "MEGA Cloud (/TJR-Clips) target" },
-    "youtube_upload": { "status": "paused", "detail": "Paused (Phase 2 — later)" }
+    "discovery": {
+      "status": "done",
+      "detail": "Checked channels — 0 new videos"
+    },
+    "download": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "scoring": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "compliance": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "editing": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "storage": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "youtube_upload": {
+      "status": "paused",
+      "detail": "Paused (Phase 2 — MEGA storage active)"
+    }
   },
   "clips": [],
-  "runs": []
+  "runs": [
+    {
+      "run_id": "run_2026-12-15T12-30-10+00-00",
+      "started_at": "2026-12-15T12:30:10+00:00",
+      "finished_at": "2026-12-15T12:30:26+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "no_new_videos",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "No new long-form TJR videos found within age/duration window.",
+      "events": [
+        {
+          "time": "2026-12-15T12:30:10+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "Storage backend: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-15T12:30:26+00:00",
+          "level": "info",
+          "step": "discover",
+          "detail": "No new long-form TJR videos found within age/duration window."
+        }
+      ]
+    }
+  ]
 }

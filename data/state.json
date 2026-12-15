@@ -1,6 +1,64 @@
 {
   "processed_video_ids": [],
   "clips": [],
-  "runs": [],
-  "updated_at": "2026-12-15T11:18:00+00:00"
+  "runs": [
+    {
+      "run_id": "run_2026-12-15T12-30-10+00-00",
+      "started_at": "2026-12-15T12:30:10+00:00",
+      "finished_at": "2026-12-15T12:30:26+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "no_new_videos",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "No new long-form TJR videos found within age/duration window.",
+      "events": [
+        {
+          "time": "2026-12-15T12:30:10+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "Storage backend: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-15T12:30:26+00:00",
+          "level": "info",
+          "step": "discover",
+          "detail": "No new long-form TJR videos found within age/duration window."
+        }
+      ]
+    }
+  ],
+  "pipeline_stages": {
+    "discovery": {
+      "status": "done",
+      "detail": "Checked channels — 0 new videos"
+    },
+    "download": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "scoring": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "compliance": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "editing": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "storage": {
+      "status": "skipped",
+      "detail": "No new source videos"
+    },
+    "youtube_upload": {
+      "status": "paused",
+      "detail": "Paused (Phase 2 — MEGA storage active)"
+    }
+  },
+  "updated_at": "2026-12-15T12:30:26+00:00"
 }
