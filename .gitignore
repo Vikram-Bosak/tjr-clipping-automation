@@ -23,4 +23,6 @@ rendered/
 .env
 client_secret.json
 token.json
+cookies.txt
+release_notes.md
 *.pem

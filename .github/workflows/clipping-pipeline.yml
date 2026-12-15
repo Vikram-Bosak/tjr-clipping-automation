@@ -6,21 +6,22 @@ on:
   workflow_dispatch:
     inputs:
       video_url:
-        description: "Optional specific TJR YouTube video URL to clip"
+        description: "Optional specific TJR YouTube/Kick/IG/TikTok video URL"
         required: false
         default: ""
       dry_run:
-        description: "Render Shorts without uploading to YouTube"
+        description: "Render Shorts without uploading to MEGA/YouTube"
         type: boolean
         required: false
         default: false
       max_uploads:
-        description: "Optional max Shorts to upload in this run"
+        description: "Optional max Shorts to extract in this run"
         required: false
         default: ""
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
@@ -31,14 +32,10 @@ concurrency:
 jobs:
   clip-and-upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Install FFmpeg, fonts & rclone
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core rclone
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -46,14 +43,37 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
+      - name: Set up Node.js 22 (for yt-dlp JS runtime)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg, fonts & rclone
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core rclone
+
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Write YouTube cookies from Secret (if configured)
+        env:
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+        run: |
+          if [ -n "$YOUTUBE_COOKIES" ]; then
+            printf '%s\n' "$YOUTUBE_COOKIES" > cookies.txt
+            chmod 600 cookies.txt
+          fi
+
       - name: Run TJR clipping pipeline
         env:
+          PYTHONUNBUFFERED: "1"
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
           MEGA_EMAIL: ${{ secrets.MEGA_EMAIL }}
           MEGA_PASSWORD: ${{ secrets.MEGA_PASSWORD }}
           WEBDAV_URL: ${{ secrets.WEBDAV_URL }}
@@ -79,6 +99,65 @@ jobs:
           fi
           python -m src.pipeline $ARGS
 
+      - name: Publish run output release & preview-media branch for browser player
+        if: always() && hashFiles('rendered/result.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          result_text = Path("rendered/result.json").read_text(encoding="utf-8")
+          logs_text = Path("rendered/live_logs.txt").read_text(encoding="utf-8") if Path("rendered/live_logs.txt").exists() else ""
+          notes = (
+              "Automated output for workflow run ${{ github.run_id }}\n\n"
+              "<!-- LIVE_LOGS_START -->\n"
+              f"{logs_text}\n"
+              "<!-- LIVE_LOGS_END -->\n\n"
+              "<!-- RESULT_JSON_START -->\n"
+              f"{result_text}\n"
+              "<!-- RESULT_JSON_END -->\n"
+          )
+          Path("release_notes.md").write_text(notes, encoding="utf-8")
+          EOF
+
+          TAG="run-${{ github.run_id }}"
+          MP4_FILES=(rendered/*.mp4)
+          if [ -e "${MP4_FILES[0]}" ]; then
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" rendered/*.mp4 rendered/result.json --clobber
+              gh release edit "$TAG" --prerelease=false --notes-file release_notes.md
+            else
+              gh release create "$TAG" rendered/*.mp4 rendered/result.json \
+                --title "TJR Shorts #${{ github.run_number }}" \
+                --notes-file release_notes.md
+            fi
+
+            # Update orphan `preview-media` branch so GitHub Pages 9:16 Video Player streams MP4 same-origin
+            mkdir -p /tmp/preview_repo
+            git clone --depth 1 --branch preview-media "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/preview_repo 2>/dev/null || {
+              git init -b preview-media /tmp/preview_repo
+            }
+            rm -rf /tmp/preview_repo/.git
+            mkdir -p /tmp/preview_repo_clean
+            cp -a /tmp/preview_repo/. /tmp/preview_repo_clean/ 2>/dev/null || true
+            cp rendered/*.mp4 /tmp/preview_repo_clean/
+            cp "${MP4_FILES[0]}" /tmp/preview_repo_clean/latest.mp4
+            # Keep newest 20 preview MP4s (excluding latest.mp4)
+            cd /tmp/preview_repo_clean
+            ls -t *.mp4 2>/dev/null | grep -v '^latest\.mp4$' | tail -n +21 | xargs -r rm -f
+            git init -b preview-media
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .
+            git commit -m "Preview MP4s for run ${{ github.run_id }}"
+            git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" preview-media:preview-media
+          else
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release upload "$TAG" rendered/result.json --clobber
+              gh release edit "$TAG" --prerelease=false --notes-file release_notes.md
+            fi
+          fi
+
       - name: Upload rendered Shorts artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,11 +165,12 @@ jobs:
           name: rendered-tjr-shorts-${{ github.run_number }}
           path: rendered/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 14
 
       - name: Commit updated state & dashboard feed
         if: always()
         run: |
+          rm -f cookies.txt release_notes.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/state.json docs/data/dashboard.json

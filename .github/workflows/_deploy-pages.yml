@@ -21,6 +21,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Checkout preview-media MP4s for browser player
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: preview-media
+          path: docs/previews
+
+      - name: Clean preview git metadata
+        run: rm -rf docs/previews/.git
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

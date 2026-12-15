@@ -1,80 +1,55 @@
 const DATA_URL = "./data/dashboard.json";
-const WHOP_STORAGE_KEY = "tjr_whop_submitted_ids";
-const REPO_STORAGE_KEY = "tjr_gh_repo";
-const TOKEN_STORAGE_KEY = "tjr_gh_token";
+const WORKFLOW_FILE = "clipping-pipeline.yml";
+const REPO_KEY = "tjr_gh_repo";
+const BRANCH_KEY = "tjr_gh_branch";
+const TOKEN_KEY = "tjr_gh_token";
+const WHOP_KEY = "tjr_whop_submitted_ids";
 const POLL_INTERVAL_SEC = 15;
 
 let dashboardData = null;
 let autoPoll = true;
 let countdown = POLL_INTERVAL_SEC;
+let activePollTimer = null;
 
 const STAGE_LABELS = [
-  ["discovery", "1. Source Discovery"],
-  ["download", "2. Video Download"],
-  ["scoring", "3. Best Clip Scoring"],
-  ["compliance", "4. #TJR Compliance"],
-  ["editing", "5. 9:16 Video Edit"],
-  ["storage", "6. MEGA Cloud Save"],
-  ["youtube_upload", "7. YouTube Upload"],
+  ["discovery", "1. RSS Discovery"],
+  ["download", "2. Download"],
+  ["scoring", "3. Best Clip"],
+  ["compliance", "4. #TJR Rules"],
+  ["editing", "5. 9:16 Edit"],
+  ["storage", "6. MEGA + Player"],
+  ["youtube_upload", "7. YT Upload"],
 ];
 
-function detectRepoFromUrl() {
-  const saved = localStorage.getItem(REPO_STORAGE_KEY);
-  if (saved) return saved;
-  const host = window.location.hostname;
-  const parts = window.location.pathname.split("/").filter(Boolean);
-  if (host.endsWith(".github.io")) {
-    const owner = host.replace(".github.io", "");
-    const repo = parts[0] || `${owner}.github.io`;
-    return `${owner}/${repo}`;
-  }
-  return "";
-}
+const els = {
+  pollStatus: document.getElementById("pollStatus"),
+  btnTogglePoll: document.getElementById("btnTogglePoll"),
+  btnToggleSetup: document.getElementById("btnToggleSetup"),
+  connBadge: document.getElementById("connBadge"),
+  setupPanel: document.getElementById("setupPanel"),
+  ghRepo: document.getElementById("ghRepo"),
+  ghBranch: document.getElementById("ghBranch"),
+  ghToken: document.getElementById("ghToken"),
+  btnVerifyGh: document.getElementById("btnVerifyGh"),
+  btnClearToken: document.getElementById("btnClearToken"),
+  ghCheckMsg: document.getElementById("ghCheckMsg"),
+  stagesGrid: document.getElementById("stagesGrid"),
+  stageSubtitle: document.getElementById("stageSubtitle"),
+  manualVideoUrl: document.getElementById("manualVideoUrl"),
+  maxUploadsIn: document.getElementById("maxUploadsIn"),
+  dryRunChk: document.getElementById("dryRunChk"),
+  btnGenerate: document.getElementById("btnGenerate"),
+  activeRunBox: document.getElementById("activeRunBox"),
+  runsHistory: document.getElementById("runsHistory"),
+  channelCards: document.getElementById("channelCards"),
+  discoveredList: document.getElementById("discoveredList"),
+  clipsList: document.getElementById("clipsList"),
+  outputVideoPlayer: document.getElementById("outputVideoPlayer"),
+  playerMeta: document.getElementById("playerMeta"),
+  playerActions: document.getElementById("playerActions"),
+};
 
-function getRepo() {
-  return (localStorage.getItem(REPO_STORAGE_KEY) || detectRepoFromUrl()).trim();
-}
-
-function getToken() {
-  return (localStorage.getItem(TOKEN_STORAGE_KEY) || "").trim();
-}
-
-function getWhopSubmittedSet() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(WHOP_STORAGE_KEY) || "[]"));
-  } catch {
-    return new Set();
-  }
-}
-
-function toggleWhopSubmitted(clipId) {
-  const set = getWhopSubmittedSet();
-  if (set.has(clipId)) set.delete(clipId);
-  else set.add(clipId);
-  localStorage.setItem(WHOP_STORAGE_KEY, JSON.stringify([...set]));
-  renderClips();
-  renderWhopAlert();
-}
-
-function fmtNumber(n) {
-  return Number(n || 0).toLocaleString();
-}
-
-function fmtTime(iso) {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString();
-}
-
-function fmtSeconds(sec) {
-  const s = Math.round(Number(sec || 0));
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}:${String(rem).padStart(2, "0")}`;
-}
-
-function escapeHtml(str) {
+function esc(str) {
   return String(str ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -82,30 +57,73 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
+function guessRepo() {
+  const host = window.location.hostname;
+  const parts = window.location.pathname.split("/").filter(Boolean);
+  if (host.endsWith(".github.io") && parts.length >= 1) {
+    return `${host.replace(".github.io", "")}/${parts[0]}`;
+  }
+  return "Vikram-Bosak/tjr-clipping-automation";
+}
+
+function getRepo() {
+  return (els.ghRepo.value || localStorage.getItem(REPO_KEY) || guessRepo()).trim();
+}
+function getBranch() {
+  return (els.ghBranch.value || localStorage.getItem(BRANCH_KEY) || "main").trim();
+}
+function getToken() {
+  return (els.ghToken.value || localStorage.getItem(TOKEN_KEY) || "").trim();
+}
+
+function getGhHeaders() {
+  const headers = { Accept: "application/vnd.github+json" };
+  const tok = getToken();
+  if (tok) headers.Authorization = `Bearer ${tok}`;
+  return headers;
+}
+
+function fmtTime(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
+}
+
+function fmtSeconds(sec) {
+  const s = Math.round(Number(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function getWhopSet() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(WHOP_KEY) || "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
 function renderStages(liveRun) {
-  const grid = document.getElementById("stagesGrid");
   const stages = dashboardData?.pipeline_stages || {};
-  const isLiveRunning = liveRun && (liveRun.status === "in_progress" || liveRun.status === "queued");
+  const isLive = liveRun && (liveRun.status === "in_progress" || liveRun.status === "queued");
+  els.stageSubtitle.textContent = isLive
+    ? `LIVE NOW: GitHub Cloud Machine Run #${liveRun.run_number} is ${liveRun.status}...`
+    : "Phase 1 active: RSS Discovery → Download → Best Clip → 9:16 Edit → MEGA Cloud + Player (YouTube Upload paused)";
 
-  document.getElementById("stageSubtitle").textContent = isLiveRunning
-    ? `LIVE NOW: GitHub Actions run #${liveRun.run_number} is ${liveRun.status}...`
-    : "Phase 1 active: Download → Best Clip → 9:16 Edit → MEGA Storage (YouTube Upload paused)";
-
-  grid.innerHTML = STAGE_LABELS.map(([key, label]) => {
+  els.stagesGrid.innerHTML = STAGE_LABELS.map(([key, label]) => {
     const info = stages[key] || { status: "idle", detail: "Waiting" };
-    let status = info.status || "idle";
+    let st = info.status || "idle";
     let detail = info.detail || "";
-    if (isLiveRunning && key !== "youtube_upload" && status === "idle") {
-      status = "running";
-      detail = "Workflow currently active on GitHub Actions...";
+    if (isLive && key !== "youtube_upload" && st === "idle") {
+      st = "running";
+      detail = "Cloud runner active...";
     }
     return `
-      <div class="stage-card ${escapeHtml(status)}">
+      <div class="stage-card ${esc(st)}">
         <div class="stage-top">
-          <span class="stage-name">${escapeHtml(label)}</span>
-          <span class="badge ${escapeHtml(status)}">${escapeHtml(status)}</span>
+          <span class="stage-name">${esc(label)}</span>
+          <span class="badge ${esc(st)}">${esc(st)}</span>
         </div>
-        <div class="stage-detail">${escapeHtml(detail)}</div>
+        <div class="stage-detail">${esc(detail)}</div>
       </div>
     `;
   }).join("");
@@ -114,373 +132,362 @@ function renderStages(liveRun) {
 function renderSummary() {
   const s = dashboardData.summary || {};
   const c = dashboardData.campaign || {};
-
-  const storedCount = s.total_stored ?? s.total_uploaded ?? 0;
-  document.getElementById("kpiStored").textContent = fmtNumber(storedCount);
-  document.getElementById("kpiUploadedSub").textContent = `${fmtNumber(s.total_uploaded)} uploaded to YouTube • ${fmtNumber(s.total_dry_run)} dry-run`;
-  document.getElementById("kpiTotalClips").textContent = fmtNumber(s.total_clips_generated);
-  document.getElementById("kpiRejectedSub").textContent = `${fmtNumber(s.total_rejected)} rejected by compliance`;
-  document.getElementById("kpiViews").textContent = fmtNumber(s.total_views);
-  document.getElementById("kpiMvr").textContent = fmtNumber(s.mvr_eligible_count);
-  document.getElementById("kpiEarnings").textContent = `$${Number(s.estimated_earnings_usd || 0).toFixed(2)}`;
-  document.getElementById("kpiCpm").textContent = `CPM: $${Number(c.cpm_rate_usd || 0.5).toFixed(2)} / 1K (${fmtNumber(c.min_view_requirement || 5000)} MVR)`;
+  document.getElementById("kpiStored").textContent = Number(s.total_stored ?? s.total_uploaded ?? 0).toLocaleString();
+  document.getElementById("kpiUploadedSub").textContent = `${s.total_uploaded || 0} YT uploaded • ${s.total_dry_run || 0} dry-run`;
+  document.getElementById("kpiDiscovered").textContent = Number(s.total_discovered || 0).toLocaleString();
+  document.getElementById("kpiTotalClips").textContent = Number(s.total_clips_generated || 0).toLocaleString();
+  document.getElementById("kpiRejectedSub").textContent = `${s.total_rejected || 0} rejected by #TJR compliance`;
+  document.getElementById("kpiMvr").textContent = Number(s.mvr_eligible_count || 0).toLocaleString();
+  document.getElementById("kpiEarnings").textContent = `Est. $${Number(s.estimated_earnings_usd || 0).toFixed(2)} ($${Number(c.cpm_rate_usd || 0.5).toFixed(2)}/1K)`;
   document.getElementById("kpiLastStatus").textContent = s.last_run_status || "never_run";
-  document.getElementById("kpiLastTime").textContent = s.last_run_at ? fmtTime(s.last_run_at) : "Waiting for first workflow run";
+  document.getElementById("kpiLastTime").textContent = s.last_run_at ? fmtTime(s.last_run_at) : "Waiting for first run";
   document.getElementById("generatedAt").textContent = `Feed synced: ${fmtTime(dashboardData.generated_at)}`;
 }
 
-function renderWhopAlert() {
-  const banner = document.getElementById("whopAlert");
-  const clips = dashboardData.clips || [];
-  const submitted = getWhopSubmittedSet();
-  const pendingWhop = clips.filter(
-    (c) => c.status === "uploaded" && c.youtube_url && !c.whop_submitted && !submitted.has(c.clip_id)
-  );
+function renderChannelsAndDiscovered() {
+  const channels = dashboardData.channels || [];
+  const sources = dashboardData.sources || [];
+  const items = channels.length ? channels : sources;
 
-  if (pendingWhop.length === 0) {
-    banner.classList.add("hidden");
-    banner.innerHTML = "";
+  els.channelCards.innerHTML = items
+    .map((ch) => `
+      <div class="channel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${esc(ch.name || ch.handle)}</strong>
+          <span class="badge done">${esc(ch.handle || "TJR")}</span>
+        </div>
+        <div class="disc-meta" style="margin-top:4px;">${esc(ch.subscribers || "TJR Official")} • ${ch.recent_count || 0} recent RSS videos</div>
+        ${ch.error ? `<div class="disc-meta" style="color:#fca5a5;">${esc(ch.error)}</div>` : ""}
+      </div>
+    `)
+    .join("");
+
+  const videos = dashboardData.discovered_videos || [];
+  if (!videos.length) {
+    els.discoveredList.innerHTML = `<div class="empty-state">First pipeline run will index all latest @TJRTrades &amp; @TRichesTrades videos here with USA EST / India IST times.</div>`;
     return;
   }
 
-  const latest = pendingWhop[0];
-  banner.classList.remove("hidden");
-  banner.innerHTML = `
-    <strong>Whop 30-Minute Submission Reminder:</strong>
-    ${pendingWhop.length} uploaded Short(s) not marked as submitted on Whop Content Rewards yet.
-    Latest: <a href="${escapeHtml(latest.youtube_url)}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;">${escapeHtml(latest.title)}</a>
+  els.discoveredList.innerHTML = videos
+    .slice(0, 12)
+    .map((v) => `
+      <div class="disc-row">
+        <div style="min-width:0;">
+          <div class="disc-title">${esc(v.title)}</div>
+          <div class="disc-meta">
+            <strong>${esc(v.channel_handle || v.channel_name)}</strong> • 🇺🇸 ${esc(v.usa_date)} ${esc(v.usa_time)} • 🇮🇳 ${esc(v.ist_time)}
+          </div>
+        </div>
+        <div class="row-actions" style="flex-shrink:0;">
+          <a class="btn btn-secondary btn-sm" href="${esc(v.url)}" target="_blank" rel="noopener">Watch ↗</a>
+          <button class="btn btn-primary btn-sm clip-this-btn" data-url="${esc(v.url)}" type="button">✂️ Clip This</button>
+        </div>
+      </div>
+    `)
+    .join("");
+
+  els.discoveredList.querySelectorAll(".clip-this-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      els.manualVideoUrl.value = btn.dataset.url;
+      els.manualVideoUrl.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+}
+
+async function resolvePlayableUrl(previewPath, fallbackUrl) {
+  const candidates = [];
+  if (previewPath) candidates.push(previewPath);
+  candidates.push("previews/latest.mp4");
+  for (const rel of candidates) {
+    try {
+      const r = await fetch(`${rel}?_=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+      if (r.ok) return `${rel}?v=${Date.now()}`;
+    } catch {}
+  }
+  return fallbackUrl || "";
+}
+
+async function loadIntoPlayer(previewPath, fallbackUrl, titleText, megaUrl) {
+  const src = await resolvePlayableUrl(previewPath, fallbackUrl);
+  if (!src) {
+    els.playerMeta.textContent = "अभी इस clip का playable MP4 preview publish नहीं हुआ है।";
+    return;
+  }
+  if (els.outputVideoPlayer.src !== src) {
+    els.outputVideoPlayer.src = src;
+    els.outputVideoPlayer.load();
+  }
+  els.playerMeta.textContent = titleText || "TJR 9:16 Short";
+  els.playerActions.innerHTML = `
+    <a class="btn btn-primary btn-sm" href="${esc(src)}" download target="_blank" rel="noopener">⬇️ Download MP4</a>
+    ${megaUrl ? `<a class="btn btn-secondary btn-sm" href="${esc(megaUrl)}" target="_blank" rel="noopener">☁️ Open in MEGA ↗</a>` : ""}
   `;
 }
 
 function renderClips() {
-  const listEl = document.getElementById("clipsList");
-  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
   const filter = document.getElementById("statusFilter").value;
   const mvr = Number(dashboardData.campaign?.min_view_requirement || 5000);
-  const submitted = getWhopSubmittedSet();
+  const whopSet = getWhopSet();
 
-  let clips = dashboardData.clips || [];
-  clips = clips.filter((clip) => {
-    if (filter === "mvr") {
-      if (Number(clip.views || 0) < mvr) return false;
-    } else if (filter !== "all" && clip.status !== filter) {
-      return false;
-    }
-    if (!query) return true;
-    return (
-      (clip.title || "").toLowerCase().includes(query) ||
-      (clip.source_channel || "").toLowerCase().includes(query) ||
-      (clip.source_title || "").toLowerCase().includes(query)
-    );
+  const clips = (dashboardData.clips || []).filter((c) => {
+    if (filter === "mvr" && Number(c.views || 0) < mvr) return false;
+    else if (filter !== "all" && filter !== "mvr" && c.status !== filter) return false;
+    if (!q) return true;
+    return (c.title || "").toLowerCase().includes(q) || (c.source_channel || "").toLowerCase().includes(q);
   });
 
-  if (clips.length === 0) {
-    listEl.innerHTML = `<div class="empty-state">No clips match the current filter. Click <strong>▶ Run Pipeline</strong> (or trigger <strong>TJR Clipping Pipeline</strong> in GitHub Actions) to extract your first Shorts.</div>`;
+  if (!clips.length) {
+    els.clipsList.innerHTML = `<div class="empty-state">No clips yet. Click <strong>🚀 Start Cloud Machine &amp; Auto-Edit</strong> above to create your first TJR Short!</div>`;
     return;
   }
 
-  listEl.innerHTML = clips
+  // Auto-load newest playable clip once if player is empty
+  const firstPlayable = clips.find((c) => c.status === "stored" || c.status === "uploaded");
+  if (firstPlayable && !els.outputVideoPlayer.src) {
+    loadIntoPlayer(firstPlayable.preview_path, firstPlayable.storage_url, firstPlayable.title, firstPlayable.storage_url);
+  }
+
+  els.clipsList.innerHTML = clips
     .map((clip) => {
-      const views = Number(clip.views || 0);
-      const pct = Math.min(100, Math.round((views / mvr) * 100));
-      const isSubmitted = Boolean(clip.whop_submitted) || submitted.has(clip.clip_id);
-      const statusBadge = `<span class="badge ${escapeHtml(clip.status)}">${escapeHtml(clip.status)}</span>`;
-      const mvrBadge = views >= mvr ? `<span class="badge mvr">MVR 5K+</span>` : "";
-      const notesHtml =
-        clip.compliance_notes && clip.compliance_notes.length
-          ? `<div class="run-msg" style="color:#fca5a5;margin-top:6px;">Compliance: ${escapeHtml(clip.compliance_notes.join("; "))}</div>`
+      const megaBtn = clip.storage_url
+        ? `<a class="btn btn-secondary btn-sm" href="${esc(clip.storage_url)}" target="_blank" rel="noopener">☁️ MEGA / Vault ↗</a>`
+        : "";
+      const playBtn =
+        clip.status === "stored" || clip.status === "uploaded"
+          ? `<button class="btn btn-primary btn-sm play-clip-btn" data-preview="${esc(clip.preview_path || "")}" data-fallback="${esc(clip.storage_url || "")}" data-title="${esc(clip.title)}" data-mega="${esc(clip.storage_url || "")}" type="button">▶ Play</button>`
           : "";
-
-      const storageBtn = clip.storage_url
-        ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(clip.storage_url)}" target="_blank" rel="noopener noreferrer">Download Clip (${escapeHtml(clip.storage_provider || "vault")}) ↗</a>`
-        : "";
-
-      const ytBtn = clip.youtube_url
-        ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(clip.youtube_url)}" target="_blank" rel="noopener noreferrer">Watch Short ↗</a>
-           <button class="btn btn-secondary btn-sm copy-btn" data-url="${escapeHtml(clip.youtube_url)}" type="button">Copy URL</button>
-           <button class="btn btn-secondary btn-sm whop-btn" data-id="${escapeHtml(clip.clip_id)}" type="button">${isSubmitted ? "✓ Submitted on Whop" : "Mark Whop Submitted"}</button>`
-        : "";
+      const notesHtml =
+        clip.compliance_notes?.length
+          ? `<div class="disc-meta" style="color:#fca5a5;margin-top:5px;">Compliance: ${esc(clip.compliance_notes.join("; "))}</div>`
+          : "";
 
       return `
         <article class="clip-card">
           <div class="clip-top">
             <div>
-              <div class="clip-title">${escapeHtml(clip.title)}</div>
+              <div class="clip-title">${esc(clip.title)}</div>
               <div class="clip-meta">
-                <span>Source: <strong>${escapeHtml(clip.source_channel)}</strong></span>
+                <span>Source: <strong>${esc(clip.source_channel)}</strong></span>
                 <span>Segment: ${fmtSeconds(clip.start_sec)}–${fmtSeconds(clip.end_sec)} (${Math.round(clip.duration_sec)}s)</span>
-                <span>Viral Score: <strong>${Number(clip.viral_score || 0).toFixed(1)}</strong>/100</span>
-                ${clip.storage_provider ? `<span>Storage: <strong>${escapeHtml(clip.storage_provider)}</strong></span>` : ""}
+                <span>Score: <strong>${Number(clip.viral_score || 0).toFixed(1)}</strong>/100</span>
+                ${clip.storage_provider ? `<span>Storage: <strong>${esc(clip.storage_provider)}</strong></span>` : ""}
               </div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${statusBadge}
-              ${mvrBadge}
-            </div>
+            <span class="badge ${esc(clip.status)}">${esc(clip.status)}</span>
           </div>
-
           ${notesHtml}
-
-          <div class="progress-row">
-            <div class="progress-label">
-              <span>Views: <strong>${fmtNumber(views)}</strong> / ${fmtNumber(mvr)} MVR (${pct}%) • Likes: ${fmtNumber(clip.likes)}</span>
-              <span>Est. $${Number(clip.estimated_earnings_usd || 0).toFixed(2)}</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${pct}%"></div>
-            </div>
-          </div>
-
           <div class="clip-actions">
-            ${storageBtn}
-            ${ytBtn}
-            <a class="btn btn-secondary btn-sm" href="${escapeHtml(clip.source_url)}" target="_blank" rel="noopener noreferrer">Source Video ↗</a>
+            ${playBtn}
+            ${megaBtn}
+            <a class="btn btn-secondary btn-sm" href="${esc(clip.source_url)}" target="_blank" rel="noopener">Source ↗</a>
           </div>
         </article>
       `;
     })
     .join("");
 
-  listEl.querySelectorAll(".copy-btn").forEach((btn) => {
+  els.clipsList.querySelectorAll(".play-clip-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(btn.dataset.url);
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = "Copy URL"), 1500);
+      await loadIntoPlayer(btn.dataset.preview, btn.dataset.fallback, btn.dataset.title, btn.dataset.mega);
+      els.outputVideoPlayer.play().catch(() => {});
     });
   });
-
-  listEl.querySelectorAll(".whop-btn").forEach((btn) => {
-    btn.addEventListener("click", () => toggleWhopSubmitted(btn.dataset.id));
-  });
 }
 
-function renderRuns() {
-  const runsEl = document.getElementById("runsList");
-  const runs = dashboardData.runs || [];
-
-  if (runs.length === 0) {
-    runsEl.innerHTML = `<div class="empty-state">No workflow runs recorded yet.</div>`;
-    return;
-  }
-
-  runsEl.innerHTML = runs
-    .map((run) => {
-      const badgeClass = run.status === "failed" ? "failed" : run.dry_run ? "dry_run" : "uploaded";
-      const eventsHtml = (run.events || [])
-        .map((e) => `<div>[${escapeHtml(e.level)}] <strong>${escapeHtml(e.step)}</strong>: ${escapeHtml(e.detail)}</div>`)
-        .join("");
-      return `
-        <div class="run-item">
-          <div class="run-head">
-            <strong>${escapeHtml(run.mode || "auto").toUpperCase()} RUN</strong>
-            <span class="badge ${badgeClass}">${escapeHtml(run.status)}</span>
-          </div>
-          <div class="run-msg">${escapeHtml(run.message)}</div>
-          <div class="run-msg" style="margin-top:4px;">${fmtTime(run.finished_at)}</div>
-          ${eventsHtml ? `<details class="run-events"><summary>View step logs (${run.events.length})</summary>${eventsHtml}</details>` : ""}
-        </div>
-      `;
-    })
-    .join("");
+function parseReleaseLogs(body) {
+  const m = (body || "").match(/<!-- LIVE_LOGS_START -->\s*([\s\S]*?)\s*<!-- LIVE_LOGS_END -->/);
+  return m ? m[1].trim() : "";
 }
 
-async function fetchLiveGitHubActions() {
-  const box = document.getElementById("liveActionsBox");
-  const syncLabel = document.getElementById("ghSyncTime");
-  const repoBadge = document.getElementById("repoBadge");
+function extractProgressPct(logs, steps) {
+  if ((logs || "").includes("Saved to mega") || (logs || "").includes("Uploaded Short")) return 95;
+  if ((logs || "").includes("Render complete")) return 85;
+  if ((logs || "").includes("Rendering 1080x1920")) return 68;
+  if ((logs || "").includes("Selected")) return 50;
+  if ((logs || "").includes("Downloading")) return 32;
+  if ((logs || "").includes("RSS scan complete")) return 20;
+  const done = (steps || []).filter((s) => s.status === "completed").length;
+  return Math.min(85, Math.max(8, done * 10));
+}
+
+async function fetchLiveGitHubRuns() {
   const repo = getRepo();
-  const token = getToken();
-
-  repoBadge.textContent = repo ? `Repo: ${repo}` : "Repo: click ⚙ Repo Settings";
-  if (!repo) {
-    syncLabel.textContent = "Set owner/repo in ⚙ Repo Settings for live GitHub Actions feed.";
-    box.innerHTML = `<div class="empty-state">Open <strong>⚙ Repo Settings</strong> above and enter <code>owner/repo</code> to stream live GitHub Actions status.</div>`;
-    return null;
-  }
-
-  const headers = { Accept: "application/vnd.github+json" };
-  if (token) headers.Authorization = `Bearer ${token}`;
-
+  const headers = getGhHeaders();
   try {
-    const resp = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=6`, { headers });
-    if (!resp.ok) {
-      throw new Error(
-        resp.status === 404 || resp.status === 401
-          ? "Repo private or not found. Add a GitHub token in ⚙ Repo Settings."
-          : `GitHub API HTTP ${resp.status}`
-      );
-    }
-    const data = await resp.json();
+    const res = await fetch(
+      `https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=6&_=${Date.now()}`,
+      { headers, cache: "no-store" }
+    );
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
     const runs = data.workflow_runs || [];
-    syncLabel.textContent = `Live GitHub API checked: ${new Date().toLocaleTimeString()}`;
 
-    if (runs.length === 0) {
-      box.innerHTML = `<div class="empty-state">No GitHub Actions runs yet in <code>${escapeHtml(repo)}</code>.</div>`;
+    els.connBadge.className = "pill-status online";
+    els.connBadge.textContent = getToken() ? `Connected: ${repo}` : `Live: ${repo}`;
+
+    if (!runs.length) {
+      els.activeRunBox.className = "run-box empty";
+      els.activeRunBox.textContent = "अभी तक कोई pipeline run नहीं हुआ।";
       return null;
     }
 
     const latest = runs[0];
-    let stepsHtml = "";
+    let steps = [];
+    let liveLogs = "";
     try {
-      const jobsResp = await fetch(latest.jobs_url, { headers });
-      if (jobsResp.ok) {
-        const jobsData = await jobsResp.json();
-        const firstJob = (jobsData.jobs || [])[0];
-        if (firstJob && firstJob.steps) {
-          stepsHtml = firstJob.steps
-            .map((st) => {
-              const stClass = st.conclusion || st.status || "pending";
-              return `<div class="step-row"><span>${escapeHtml(st.number)}. ${escapeHtml(st.name)}</span><span class="badge ${escapeHtml(stClass)}">${escapeHtml(st.conclusion || st.status)}</span></div>`;
-            })
-            .join("");
-        }
+      const [jobsRes, relRes] = await Promise.all([
+        fetch(`https://api.github.com/repos/${repo}/actions/runs/${latest.id}/jobs?_=${Date.now()}`, { headers, cache: "no-store" }),
+        fetch(`https://api.github.com/repos/${repo}/releases/tags/run-${latest.id}?_=${Date.now()}`, { headers, cache: "no-store" }),
+      ]);
+      if (jobsRes.ok) {
+        const jd = await jobsRes.json();
+        steps = jd.jobs?.[0]?.steps || [];
       }
-    } catch {
-      // Ignore step-level fetch error if rate limited
-    }
+      if (relRes.ok) {
+        const rel = await relRes.json();
+        liveLogs = parseReleaseLogs(rel.body);
+      }
+    } catch {}
 
-    box.innerHTML = runs
-      .map((r, idx) => {
-        const cls = r.conclusion || r.status || "pending";
-        return `
-          <div class="run-item">
-            <div class="run-head">
-              <strong>#${r.run_number} ${escapeHtml(r.name)}</strong>
-              <span class="badge ${escapeHtml(cls)}">${escapeHtml(r.conclusion || r.status)}</span>
-            </div>
-            <div class="run-msg">${escapeHtml(r.event)} • ${fmtTime(r.updated_at)}</div>
-            <div style="margin-top:6px;">
-              <a class="btn btn-secondary btn-sm" href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener noreferrer">Open Logs ↗</a>
-            </div>
-            ${idx === 0 && stepsHtml ? `<details class="run-events" open><summary>Live job steps</summary>${stepsHtml}</details>` : ""}
-          </div>
-        `;
+    const pct = latest.status === "completed" ? 100 : extractProgressPct(liveLogs, steps);
+    const stepsHtml = steps
+      .map((st) => {
+        const cls = st.conclusion || st.status || "pending";
+        return `<div class="gh-step ${esc(st.status)}"><span>${st.number}. ${esc(st.name)}</span><span class="badge ${esc(cls)}">${esc(st.conclusion || st.status)}</span></div>`;
       })
+      .join("");
+
+    els.activeRunBox.className = "run-box";
+    els.activeRunBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>#${latest.run_number} ${esc(latest.name)} (${esc(latest.conclusion || latest.status)})</strong>
+        <span><strong>${pct}%</strong></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      ${stepsHtml ? `<div class="gh-steps">${stepsHtml}</div>` : ""}
+      <div class="log-terminal" id="liveLogBox">${esc(liveLogs || (latest.status === "completed" ? "Run finished. Check GitHub Actions logs for full details." : "⏳ Waiting for live Python pipeline logs..."))}</div>
+      <div class="row-actions" style="margin-top:8px;">
+        <a class="btn btn-secondary btn-sm" href="${esc(latest.html_url)}" target="_blank" rel="noopener">Open GitHub Logs ↗</a>
+      </div>
+    `;
+    const logBox = document.getElementById("liveLogBox");
+    if (logBox) logBox.scrollTop = logBox.scrollHeight;
+
+    els.runsHistory.innerHTML = runs
+      .slice(1)
+      .map((r) => `
+        <div class="history-item">
+          <div>
+            <strong>#${r.run_number}</strong> · <span class="badge ${esc(r.conclusion || r.status)}">${esc(r.conclusion || r.status)}</span>
+            <div class="disc-meta">${fmtTime(r.updated_at)}</div>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${esc(r.html_url)}" target="_blank" rel="noopener">Logs ↗</a>
+        </div>
+      `)
       .join("");
 
     return latest;
   } catch (err) {
-    syncLabel.textContent = "GitHub Actions sync notice";
-    box.innerHTML = `<div class="empty-state">${escapeHtml(err.message)}</div>`;
+    els.connBadge.className = "pill-status offline";
+    els.connBadge.textContent = "Connect Repo/Token";
     return null;
   }
 }
 
-async function triggerPipelineNow() {
+async function triggerCloudMachine() {
   const repo = getRepo();
+  const branch = getBranch();
   const token = getToken();
-  if (!repo || !token) {
-    if (repo) {
-      window.open(`https://github.com/${repo}/actions/workflows/clipping-pipeline.yml`, "_blank", "noopener");
-    } else {
-      document.getElementById("settingsDrawer").classList.remove("hidden");
-    }
+
+  if (!token) {
+    els.setupPanel.classList.remove("hidden");
+    els.ghCheckMsg.textContent = "Remote run शुरू करने के लिए GitHub PAT (repo + workflow) डालकर Save करें।";
     return;
   }
 
-  const btn = document.getElementById("triggerRunBtn");
-  btn.textContent = "Triggering...";
-  btn.disabled = true;
+  els.btnGenerate.disabled = true;
+  els.btnGenerate.textContent = "⏳ Starting Cloud Machine...";
   try {
-    let defaultBranch = "main";
-    try {
-      const repoResp = await fetch(`https://api.github.com/repos/${repo}`, {
-        headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}` },
-      });
-      if (repoResp.ok) {
-        const repoInfo = await repoResp.json();
-        if (repoInfo.default_branch) defaultBranch = repoInfo.default_branch;
-      }
-    } catch {
-      // fallback to main
-    }
     const resp = await fetch(
-      `https://api.github.com/repos/${repo}/actions/workflows/clipping-pipeline.yml/dispatches`,
+      `https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
       {
         method: "POST",
-        headers: {
-          Accept: "application/vnd.github+json",
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ ref: defaultBranch }),
+        headers: { ...getGhHeaders(), "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ref: branch,
+          inputs: {
+            video_url: els.manualVideoUrl.value.trim(),
+            dry_run: Boolean(els.dryRunChk.checked),
+            max_uploads: String(els.maxUploadsIn.value || "2"),
+          },
+        }),
       }
     );
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    btn.textContent = "✓ Triggered!";
+    els.btnGenerate.textContent = "✅ Started! Streaming Live Logs...";
     setTimeout(() => loadDashboard(), 2500);
   } catch (err) {
-    alert(`Could not trigger workflow: ${err.message}`);
+    alert(`Could not start workflow: ${err.message}`);
   } finally {
     setTimeout(() => {
-      btn.textContent = "▶ Run Pipeline";
-      btn.disabled = false;
-    }, 2000);
+      els.btnGenerate.disabled = false;
+      els.btnGenerate.textContent = "🚀 Start Cloud Machine & Auto-Edit";
+    }, 3000);
   }
 }
 
 async function loadDashboard() {
   try {
-    const resp = await fetch(`${DATA_URL}?t=${Date.now()}`);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    dashboardData = await resp.json();
-    renderSummary();
-    renderWhopAlert();
-    renderClips();
-    renderRuns();
-  } catch (err) {
-    document.getElementById("clipsList").innerHTML = `<div class="empty-state">Failed to load dashboard feed: ${escapeHtml(err.message)}</div>`;
-  }
-
-  const liveRun = await fetchLiveGitHubActions();
+    const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (resp.ok) {
+      dashboardData = await resp.json();
+      renderSummary();
+      renderChannelsAndDiscovered();
+      renderClips();
+    }
+  } catch {}
+  const liveRun = await fetchLiveGitHubRuns();
   if (dashboardData) renderStages(liveRun);
-  countdown = POLL_INTERVAL_SEC;
+  countdown = liveRun && liveRun.status !== "completed" ? 4 : POLL_INTERVAL_SEC;
 }
 
-// Settings modal & live polling controls
-document.getElementById("settingsBtn").addEventListener("click", () => {
-  document.getElementById("repoInput").value = getRepo();
-  document.getElementById("tokenInput").value = getToken();
-  document.getElementById("settingsDrawer").classList.toggle("hidden");
-});
-document.getElementById("closeSettingsBtn").addEventListener("click", () => {
-  document.getElementById("settingsDrawer").classList.add("hidden");
-});
-document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-  const repoVal = document.getElementById("repoInput").value.trim();
-  const tokVal = document.getElementById("tokenInput").value.trim();
-  if (repoVal) localStorage.setItem(REPO_STORAGE_KEY, repoVal);
-  else localStorage.removeItem(REPO_STORAGE_KEY);
-  if (tokVal) localStorage.setItem(TOKEN_STORAGE_KEY, tokVal);
-  document.getElementById("settingsDrawer").classList.add("hidden");
+// Init settings & listeners
+els.ghRepo.value = localStorage.getItem(REPO_KEY) || guessRepo();
+els.ghBranch.value = localStorage.getItem(BRANCH_KEY) || "main";
+els.ghToken.value = localStorage.getItem(TOKEN_KEY) || "";
+
+els.btnToggleSetup.addEventListener("click", () => els.setupPanel.classList.toggle("hidden"));
+els.btnVerifyGh.addEventListener("click", () => {
+  localStorage.setItem(REPO_KEY, els.ghRepo.value.trim() || guessRepo());
+  localStorage.setItem(BRANCH_KEY, els.ghBranch.value.trim() || "main");
+  localStorage.setItem(TOKEN_KEY, els.ghToken.value.trim());
+  els.setupPanel.classList.add("hidden");
   loadDashboard();
 });
-document.getElementById("clearSettingsBtn").addEventListener("click", () => {
-  localStorage.removeItem(TOKEN_STORAGE_KEY);
-  document.getElementById("tokenInput").value = "";
+els.btnClearToken.addEventListener("click", () => {
+  localStorage.removeItem(TOKEN_KEY);
+  els.ghToken.value = "";
   loadDashboard();
 });
 
-document.getElementById("togglePollBtn").addEventListener("click", () => {
+els.btnTogglePoll.addEventListener("click", () => {
   autoPoll = !autoPoll;
-  document.getElementById("togglePollBtn").textContent = autoPoll ? "Pause Live" : "Resume Live";
-  document.getElementById("liveDot").classList.toggle("paused", !autoPoll);
-  document.getElementById("pollStatus").textContent = autoPoll ? `Auto-sync: ${countdown}s` : "Auto-sync: paused";
+  els.btnTogglePoll.textContent = autoPoll ? "Pause" : "Resume";
+  els.pollStatus.textContent = autoPoll ? `Live: ${countdown}s` : "Live: paused";
 });
 
-document.getElementById("triggerRunBtn").addEventListener("click", triggerPipelineNow);
+els.btnGenerate.addEventListener("click", triggerCloudMachine);
+document.getElementById("refreshBtn").addEventListener("click", loadDashboard);
+document.getElementById("btnRefreshRuns").addEventListener("click", loadDashboard);
 document.getElementById("searchInput").addEventListener("input", () => dashboardData && renderClips());
 document.getElementById("statusFilter").addEventListener("change", () => dashboardData && renderClips());
-document.getElementById("refreshBtn").addEventListener("click", () => loadDashboard());
 
 setInterval(() => {
   if (!autoPoll) return;
   countdown -= 1;
-  if (countdown <= 0) {
-    loadDashboard();
-  } else {
-    document.getElementById("pollStatus").textContent = `Auto-sync: ${countdown}s`;
-  }
+  if (countdown <= 0) loadDashboard();
+  else els.pollStatus.textContent = `Live: ${countdown}s`;
 }, 1000);
 
 loadDashboard();

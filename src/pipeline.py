@@ -1,8 +1,9 @@
-"""End-to-end TJR Clipping Campaign pipeline for GitHub Actions."""
+"""End-to-end TJR Clipping Campaign pipeline with live GitHub Release log streaming."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 from typing import Any
@@ -10,7 +11,12 @@ from typing import Any
 from src.cloud_storage import detect_storage_provider, upload_to_storage
 from src.compliance import validate_clip_compliance
 from src.editor import render_short
-from src.fetcher import discover_candidate_videos, download_source_video
+from src.fetcher import (
+    discover_candidate_videos,
+    download_source_video,
+    scan_tjr_channels_rss,
+)
+from src.live_logger import LiveActivityLogger
 from src.scorer import find_best_clips
 from src.storage import (
     ROOT_DIR,
@@ -33,29 +39,29 @@ def run_pipeline(
     started_at = utc_now_iso()
     run_id = f"run_{started_at.replace(':', '-')}"
     events: list[dict[str, str]] = []
+    live = LiveActivityLogger()
 
-    def log(level: str, step: str, detail: str) -> None:
+    def log(level: str, step: str, detail: str, flush: bool = False) -> None:
         events.append({"time": utc_now_iso(), "level": level, "step": step, "detail": detail})
-        print(f"[{level.upper()}] {step}: {detail}")
+        icon = {"info": "ℹ️", "warn": "⚠️", "error": "❌"}.get(level, "•")
+        live.log(f"{icon} [{step}] {detail}", force_flush=flush)
 
     work_dir = ROOT_DIR / "tmp" / run_id
-    rendered_dir = ROOT_DIR / "rendered" / run_id
-    work_dir.mkdir(parents=True, exist_ok=True)
+    rendered_dir = ROOT_DIR / "rendered"
     rendered_dir.mkdir(parents=True, exist_ok=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
 
     processed_ids = set(state.get("processed_video_ids", []))
     yt_cfg = config.get("youtube_upload", {})
     yt_enabled = bool(yt_cfg.get("enabled", False)) and has_youtube_credentials()
     storage_backend = detect_storage_provider(config)
 
-    if dry_run:
-        log("info", "mode", "Dry-run mode: clips will be rendered as workflow artifacts only.")
-    else:
-        log(
-            "info",
-            "mode",
-            f"Storage backend: {storage_backend or 'artifact_only'} | YouTube upload: {'enabled' if yt_enabled else 'deferred (Phase 1)'}",
-        )
+    log(
+        "info",
+        "mode",
+        f"🚀 Cloud Machine started | Storage: {storage_backend or 'artifact_only'} | YouTube upload: {'enabled' if yt_enabled else 'deferred (Phase 1)'}",
+        flush=True,
+    )
 
     max_uploads = (
         max_uploads_override
@@ -71,51 +77,69 @@ def run_pipeline(
     clips_rejected = 0
     status = "success"
     summary_msg = ""
+    produced_clips: list[dict[str, Any]] = []
 
     stages: dict[str, dict[str, str]] = {
-        "discovery": {"status": "running", "detail": "Checking @TJRTrades / @TRichesTrades..."},
+        "discovery": {"status": "running", "detail": "Scanning @TJRTrades & @TRichesTrades RSS..."},
         "download": {"status": "pending", "detail": "Waiting for discovery"},
         "scoring": {"status": "pending", "detail": "Waiting for download"},
         "compliance": {"status": "pending", "detail": "Waiting for clip scoring"},
         "editing": {"status": "pending", "detail": "Waiting for compliance check"},
         "storage": {
             "status": "skipped" if dry_run else "pending",
-            "detail": "Skipped (dry-run)" if dry_run else f"Target: {storage_backend or 'artifact_only'}",
+            "detail": "Skipped (dry-run)" if dry_run else f"Target: {storage_backend or 'artifact_only'} + Browser Player",
         },
         "youtube_upload": {
             "status": "pending" if yt_enabled else "paused",
-            "detail": "Ready for YouTube upload" if yt_enabled else "Paused (Phase 2 — MEGA storage active)",
+            "detail": "Ready for YouTube upload" if yt_enabled else "Paused (Phase 2 — MEGA + Player active)",
         },
     }
 
     try:
-        candidates = discover_candidate_videos(config, processed_ids, manual_url=manual_url)
+        channels_meta, rss_videos = scan_tjr_channels_rss(config)
+        state["channels"] = channels_meta
+        state["discovered_videos"] = rss_videos
+        log(
+            "info",
+            "rss",
+            f"📡 RSS scan complete: {len(channels_meta)} channel(s), {len(rss_videos)} recent video(s) indexed.",
+            flush=True,
+        )
+
+        candidates, probe_warnings = discover_candidate_videos(
+            config, processed_ids, manual_url=manual_url, rss_videos=rss_videos
+        )
+        for pw in probe_warnings:
+            log("warn", "probe", pw)
+
         source_checked = len(candidates)
         if not candidates:
             status = "no_new_videos"
             summary_msg = "No new long-form TJR videos found within age/duration window."
-            log("info", "discover", summary_msg)
-            stages["discovery"] = {"status": "done", "detail": "Checked channels — 0 new videos"}
+            log("info", "discover", summary_msg, flush=True)
+            stages["discovery"] = {"status": "done", "detail": f"RSS indexed {len(rss_videos)} videos — 0 unclipped"}
             for k in ("download", "scoring", "compliance", "editing", "storage"):
-                stages[k] = {"status": "skipped", "detail": "No new source videos"}
+                stages[k] = {"status": "skipped", "detail": "No new unclipped videos"}
         else:
-            log("info", "discover", f"Found {len(candidates)} candidate source video(s).")
+            log("info", "discover", f"🎯 Selected {len(candidates)} candidate source video(s).", flush=True)
             stages["discovery"] = {"status": "done", "detail": f"Found {source_checked} source video(s)"}
 
         for vid_meta in candidates:
             if clips_extracted >= max_uploads:
                 break
 
-            log("info", "download", f"Downloading {vid_meta['title']} ({vid_meta['video_id']})")
+            stages["download"] = {"status": "running", "detail": f"Downloading {vid_meta['video_id']}..."}
+            log("info", "download", f"🌐 Downloading {vid_meta['title']} ({vid_meta['video_id']})", flush=True)
             source = download_source_video(vid_meta, work_dir)
-            stages["download"] = {"status": "done", "detail": f"Downloaded {source.video_id} ({len(source.segments)} captions)"}
+            stages["download"] = {
+                "status": "done",
+                "detail": f"Downloaded {source.video_id} ({len(source.segments)} captions)",
+            }
+            log("info", "download", f"✅ Downloaded {source.video_id} with {len(source.segments)} caption segments", flush=True)
 
+            stages["scoring"] = {"status": "running", "detail": "Analyzing heatmap, audio peaks & hooks..."}
             best_clips = find_best_clips(source, config, work_dir)
-            log(
-                "info",
-                "score",
-                f"Selected {len(best_clips)} best clip(s) from {source.video_id}",
-            )
+            log("info", "score", f"🔥 Selected {len(best_clips)} best clip(s) from {source.video_id}", flush=True)
             stages["scoring"] = {"status": "done", "detail": f"Picked {len(best_clips)} best clip(s)"}
 
             for idx, cand in enumerate(best_clips, start=1):
@@ -157,6 +181,7 @@ def run_pipeline(
                     "compliance_passed": ok,
                     "compliance_notes": notes,
                     "status": "rejected",
+                    "preview_path": f"previews/{clip_id}.mp4",
                     "storage_provider": None,
                     "storage_path": None,
                     "storage_url": None,
@@ -180,16 +205,20 @@ def run_pipeline(
                     continue
 
                 out_mp4 = rendered_dir / f"{clip_id}.mp4"
+                stages["editing"] = {"status": "running", "detail": f"Rendering 9:16 Short #{idx}..."}
+                log("info", "render", f"🎬 Rendering 1080x1920 Short #{idx} -> {out_mp4.name}", flush=True)
                 render_short(source.video_path, cand, out_mp4, config, work_dir)
                 clips_extracted += 1
                 stages["compliance"] = {"status": "done", "detail": f"Passed {clips_extracted}, rejected {clips_rejected}"}
                 stages["editing"] = {"status": "done", "detail": f"Rendered {clips_extracted} Short(s) (1080x1920)"}
-                log("info", "render", f"Rendered 9:16 Short #{idx}: {out_mp4.name}")
+                mb = out_mp4.stat().st_size / (1024 * 1024)
+                log("info", "render", f"✅ Render complete: {out_mp4.name} ({mb:.1f} MB)", flush=True)
 
                 if dry_run:
                     clip_record["status"] = "dry_run"
                     log("info", "storage", f"Dry-run enabled; kept {out_mp4.name} as artifact only.")
                 else:
+                    stages["storage"] = {"status": "running", "detail": f"Uploading {out_mp4.name} to {storage_backend}..."}
                     stored_meta = upload_to_storage(out_mp4, config)
                     clip_record.update(stored_meta)
                     clip_record["status"] = "stored"
@@ -201,7 +230,8 @@ def run_pipeline(
                     log(
                         "info",
                         "storage",
-                        f"Saved to {stored_meta['storage_provider']}: {stored_meta.get('storage_url') or stored_meta.get('storage_path')}",
+                        f"☁️ Saved to {stored_meta['storage_provider']}: {stored_meta.get('storage_url') or stored_meta.get('storage_path')}",
+                        flush=True,
                     )
 
                     if yt_enabled:
@@ -216,9 +246,10 @@ def run_pipeline(
                         clip_record["status"] = "uploaded"
                         clips_uploaded += 1
                         stages["youtube_upload"] = {"status": "done", "detail": f"Uploaded {clips_uploaded} Short(s)"}
-                        log("info", "upload", f"Uploaded Short to YouTube: {up['youtube_url']}")
+                        log("info", "upload", f"📺 Uploaded Short to YouTube: {up['youtube_url']}", flush=True)
 
                 state["clips"].insert(0, clip_record)
+                produced_clips.append(clip_record)
 
             if source.video_id not in processed_ids:
                 state["processed_video_ids"].append(source.video_id)
@@ -232,17 +263,16 @@ def run_pipeline(
     except Exception as exc:
         status = "failed"
         summary_msg = f"Pipeline error: {exc}"
-        log("error", "pipeline", summary_msg)
+        log("error", "pipeline", summary_msg, flush=True)
         for key, st in stages.items():
             if st["status"] in ("running", "pending"):
-                stages[key] = {"status": "failed", "detail": str(exc)[:140]}
+                stages[key] = {"status": "failed", "detail": str(exc)[:180]}
                 break
     finally:
-        # Clean up large temporary downloads (keep rendered/ for GitHub Actions artifact upload)
         shutil.rmtree(work_dir, ignore_errors=True)
+        live.flush()
 
     state["pipeline_stages"] = stages
-
     finished_at = utc_now_iso()
     run_entry = {
         "run_id": run_id,
@@ -261,14 +291,26 @@ def run_pipeline(
     state.setdefault("runs", []).insert(0, run_entry)
     save_state(state)
     export_dashboard_json(state, config)
+
+    # Write result.json + live_logs.txt for release notes & browser player integration
+    result_payload = {
+        "status": status,
+        "message": summary_msg,
+        "output_filename": Path(produced_clips[0]["preview_path"]).name if produced_clips else "",
+        "clips": produced_clips,
+    }
+    (rendered_dir / "result.json").write_text(
+        json.dumps(result_payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    (rendered_dir / "live_logs.txt").write_text(live.get_logs_text(), encoding="utf-8")
     return run_entry
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="TJR Clipping Automation Pipeline")
-    parser.add_argument("--dry-run", action="store_true", help="Render clips without uploading to YouTube")
-    parser.add_argument("--video-url", type=str, default="", help="Optional specific YouTube video URL to clip")
-    parser.add_argument("--max-uploads", type=int, default=None, help="Override max uploads for this run")
+    parser.add_argument("--dry-run", action="store_true", help="Render clips without uploading")
+    parser.add_argument("--video-url", type=str, default="", help="Specific YouTube/Kick/IG/TikTok URL")
+    parser.add_argument("--max-uploads", type=int, default=None, help="Override max clips for this run")
     args = parser.parse_args()
 
     res = run_pipeline(

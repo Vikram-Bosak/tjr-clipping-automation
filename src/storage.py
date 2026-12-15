@@ -25,6 +25,8 @@ def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
 def default_state() -> dict[str, Any]:
     return {
         "processed_video_ids": [],
+        "channels": [],
+        "discovered_videos": [],
         "clips": [],
         "runs": [],
         "pipeline_stages": {
@@ -33,7 +35,7 @@ def default_state() -> dict[str, Any]:
             "scoring": {"status": "idle", "detail": "Waiting for transcript & audio"},
             "compliance": {"status": "idle", "detail": "TJR rules validator ready"},
             "editing": {"status": "idle", "detail": "9:16 FFmpeg renderer ready"},
-            "storage": {"status": "idle", "detail": "MEGA Cloud (/TJR-Clips) configured"},
+            "storage": {"status": "idle", "detail": "MEGA Cloud (/TJR-Clips) + Preview Player"},
             "youtube_upload": {"status": "paused", "detail": "Paused (Phase 2 — later)"},
         },
         "updated_at": utc_now_iso(),
@@ -53,9 +55,9 @@ def load_state(path: Path = STATE_PATH) -> dict[str, Any]:
 def save_state(state: dict[str, Any], path: Path = STATE_PATH) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     state["updated_at"] = utc_now_iso()
-    # Keep newest 100 runs and newest 500 clips to keep git history compact
     state["runs"] = state.get("runs", [])[:100]
     state["clips"] = state.get("clips", [])[:500]
+    state["discovered_videos"] = state.get("discovered_videos", [])[:60]
     with path.open("w", encoding="utf-8") as fh:
         json.dump(state, fh, indent=2, ensure_ascii=False)
 
@@ -65,7 +67,7 @@ def export_dashboard_json(
     config: dict[str, Any] | None = None,
     out_path: Path = DASHBOARD_JSON_PATH,
 ) -> dict[str, Any]:
-    """Compile KPIs, runs, and clips into docs/data/dashboard.json for GitHub Pages."""
+    """Compile KPIs, channels, discovered videos, runs, and clips into dashboard.json."""
     state = state or load_state()
     config = config or load_config()
     campaign = config["campaign"]
@@ -87,12 +89,15 @@ def export_dashboard_json(
         "generated_at": utc_now_iso(),
         "campaign": campaign,
         "sources": config.get("sources", {}).get("youtube_channels", []),
+        "channels": state.get("channels", []),
+        "discovered_videos": state.get("discovered_videos", [])[:30],
         "summary": {
             "total_clips_generated": len(clips),
             "total_stored": len(stored_clips),
             "total_uploaded": len(uploaded_clips),
             "total_rejected": sum(1 for c in clips if c.get("status") == "rejected"),
             "total_dry_run": sum(1 for c in clips if c.get("status") == "dry_run"),
+            "total_discovered": len(state.get("discovered_videos", [])),
             "total_views": total_views,
             "mvr_eligible_count": len(mvr_eligible_clips),
             "estimated_earnings_usd": round(est_earnings, 2),

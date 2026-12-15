@@ -23,7 +23,7 @@
       }
     ],
     "max_source_videos_per_run": 3,
-    "max_video_age_days": 14,
+    "max_video_age_days": 180,
     "min_source_duration_seconds": 120
   },
   "clipping": {
