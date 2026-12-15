@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Temporary media & downloads (never commit large videos to git)
+tmp/
+work/
+downloads/
+rendered/
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.srt
+*.ass
+*.vtt
+
+# Secrets & local env
+.env
+client_secret.json
+token.json
+*.pem

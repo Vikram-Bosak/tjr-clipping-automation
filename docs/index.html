@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TJR Clipping Control Panel</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">
+            <span class="live-dot" id="liveDot"></span>
+            LIVE CONTROL PANEL • REACH CLIPPING AUTOMATION
+          </div>
+          <h1>TJR Clipping Control Panel</h1>
+          <p class="subtitle">
+            Real-time monitor: source discovery, best-clip scoring, 9:16 editing, MEGA Cloud storage &amp; GitHub Actions runner status.
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <div class="poll-pill" id="pollStatus">Auto-sync: 15s</div>
+          <button id="togglePollBtn" class="btn btn-secondary" type="button">Pause Live</button>
+          <button id="triggerRunBtn" class="btn btn-primary" type="button">▶ Run Pipeline</button>
+          <button id="settingsBtn" class="btn btn-secondary" type="button">⚙ Repo Settings</button>
+          <a
+            class="btn btn-secondary"
+            href="https://reachclipping.com/TJR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Campaign Rules ↗
+          </a>
+        </div>
+      </header>
+
+      <section id="settingsDrawer" class="panel settings-drawer hidden">
+        <div class="panel-header">
+          <div>
+            <h2>Real-Time GitHub Actions Connection</h2>
+            <p class="panel-sub">
+              Auto-detected from GitHub Pages URL. For private repos or remote "▶ Run Pipeline" triggers, save a read/actions token locally in your browser (never stored in git).
+            </p>
+          </div>
+          <button id="closeSettingsBtn" class="btn btn-secondary btn-sm" type="button">Close</button>
+        </div>
+        <div class="settings-grid">
+          <label>
+            <span>GitHub Repo (<code>owner/repo</code>)</span>
+            <input id="repoInput" type="text" placeholder="e.g. username/tjr-clipping-automation" />
+          </label>
+          <label>
+            <span>Optional GitHub Token (for private repos / Run button)</span>
+            <input id="tokenInput" type="password" placeholder="ghp_... (stored only in browser localStorage)" />
+          </label>
+          <div class="settings-actions">
+            <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save &amp; Connect</button>
+            <button id="clearSettingsBtn" class="btn btn-secondary" type="button">Clear Token</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="whopAlert" class="alert-banner hidden"></section>
+
+      <!-- Pipeline Stage Stepper: What is happening / done / paused -->
+      <section class="panel stage-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Pipeline Stage Progress (कहाँ तक क्या पहुंचा)</h2>
+            <p class="panel-sub" id="stageSubtitle">Current phase: Download → Best Clip → 9:16 Edit → MEGA Storage (YouTube Upload paused)</p>
+          </div>
+          <div class="stage-meta">
+            <span id="repoBadge" class="repo-badge">Repo: auto-detecting...</span>
+            <button id="refreshBtn" class="btn btn-secondary btn-sm" type="button">Refresh Now</button>
+          </div>
+        </div>
+        <div class="stages-grid" id="stagesGrid"></div>
+      </section>
+
+      <section class="kpi-grid" id="kpiGrid">
+        <div class="kpi-card">
+          <div class="kpi-label">Shorts Stored (MEGA / Vault)</div>
+          <div class="kpi-value accent-purple" id="kpiStored">0</div>
+          <div class="kpi-sub" id="kpiUploadedSub">0 uploaded to YouTube • 0 dry-run</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Clips Processed / Rejected</div>
+          <div class="kpi-value" id="kpiTotalClips">0</div>
+          <div class="kpi-sub" id="kpiRejectedSub">0 rejected by compliance</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Short Views</div>
+          <div class="kpi-value" id="kpiViews">0</div>
+          <div class="kpi-sub">Active in Phase 2 (YouTube Upload)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">5,000+ MVR Eligible</div>
+          <div class="kpi-value accent-green" id="kpiMvr">0</div>
+          <div class="kpi-sub">Minimum View Requirement met</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Est. Campaign Earnings</div>
+          <div class="kpi-value accent-gold" id="kpiEarnings">$0.00</div>
+          <div class="kpi-sub" id="kpiCpm">CPM: $0.50 / 1K MVR views</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Last Pipeline Status</div>
+          <div class="kpi-value status-text" id="kpiLastStatus">never_run</div>
+          <div class="kpi-sub" id="kpiLastTime">Waiting for first workflow run</div>
+        </div>
+      </section>
+
+      <main class="main-grid">
+        <section class="panel clips-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Generated Shorts &amp; Cloud Storage Links</h2>
+              <p class="panel-sub">Download edited 9:16 Shorts from MEGA / Vault, inspect viral score &amp; #TJR compliance</p>
+            </div>
+            <div class="filters">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search title or channel..."
+                aria-label="Search clips"
+              />
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="stored">Stored (Ready on MEGA / Vault)</option>
+                <option value="uploaded">Uploaded to YouTube</option>
+                <option value="dry_run">Dry Run</option>
+                <option value="rejected">Rejected</option>
+                <option value="mvr">5,000+ MVR Eligible</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="clipsList" class="clips-list">
+            <div class="empty-state">Loading clipping data...</div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Live GitHub Actions Monitor</h2>
+                <p class="panel-sub" id="ghSyncTime">Checking live workflow runs...</p>
+              </div>
+            </div>
+            <div id="liveActionsBox" class="runs-list">
+              <div class="empty-state">Connecting to GitHub Actions API...</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Pipeline Activity Log</h2>
+                <p class="panel-sub" id="generatedAt">Feed synced: —</p>
+              </div>
+            </div>
+            <div id="runsList" class="runs-list">
+              <div class="empty-state">No workflow runs recorded yet.</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Campaign Guardrails</h2>
+            </div>
+            <ul class="rules-list" id="rulesList">
+              <li><span class="dot green"></span>Mandatory <code>#TJR</code> hashtag in title &amp; description</li>
+              <li><span class="dot green"></span>Vertical 9:16 (1080×1920), 18–55s YouTube Shorts</li>
+              <li><span class="dot green"></span>Zero third-party watermarks or logos</li>
+              <li><span class="dot green"></span>English captions targeting US/CA/AU/UK/NZ (50%+)</li>
+              <li><span class="dot green"></span>Blocked negative / hate-farming keyword filter</li>
+              <li><span class="dot gold"></span>Phase 2: Submit live Short URL on Whop within 30 mins</li>
+            </ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

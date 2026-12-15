@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-15T11:58:00+00:00",
+  "campaign": {
+    "name": "TJR Reach Clipping Campaign",
+    "campaign_url": "https://reachclipping.com/TJR",
+    "required_hashtag": "#TJR",
+    "cpm_rate_usd": 0.5,
+    "min_view_requirement": 5000,
+    "submission_window_minutes": 30,
+    "target_countries": ["US", "CA", "AU", "UK", "NZ"],
+    "allowed_platforms": ["youtube_shorts", "tiktok", "instagram_reels"]
+  },
+  "sources": [
+    {
+      "name": "TJR Trades",
+      "handle": "@TJRTrades",
+      "url": "https://www.youtube.com/@TJRTrades/videos"
+    },
+    {
+      "name": "TJR",
+      "handle": "@TRichesTrades",
+      "url": "https://www.youtube.com/@TRichesTrades/videos"
+    }
+  ],
+  "summary": {
+    "total_clips_generated": 0,
+    "total_stored": 0,
+    "total_uploaded": 0,
+    "total_rejected": 0,
+    "total_dry_run": 0,
+    "total_views": 0,
+    "mvr_eligible_count": 0,
+    "estimated_earnings_usd": 0.0,
+    "total_runs": 0,
+    "last_run_status": "never_run",
+    "last_run_at": null
+  },
+  "pipeline_stages": {
+    "discovery": { "status": "idle", "detail": "Waiting for first GitHub Actions run" },
+    "download": { "status": "idle", "detail": "Waiting for source video" },
+    "scoring": { "status": "idle", "detail": "Waiting for transcript & audio" },
+    "compliance": { "status": "idle", "detail": "TJR rules validator ready" },
+    "editing": { "status": "idle", "detail": "9:16 FFmpeg renderer ready" },
+    "storage": { "status": "idle", "detail": "MEGA Cloud (/TJR-Clips) target" },
+    "youtube_upload": { "status": "paused", "detail": "Paused (Phase 2 — later)" }
+  },
+  "clips": [],
+  "runs": []
+}

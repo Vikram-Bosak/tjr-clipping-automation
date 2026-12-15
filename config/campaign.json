@@ -1,0 +1,78 @@
+{
+  "campaign": {
+    "name": "TJR Reach Clipping Campaign",
+    "campaign_url": "https://reachclipping.com/TJR",
+    "required_hashtag": "#TJR",
+    "cpm_rate_usd": 0.50,
+    "min_view_requirement": 5000,
+    "submission_window_minutes": 30,
+    "target_countries": ["US", "CA", "AU", "UK", "NZ"],
+    "allowed_platforms": ["youtube_shorts", "tiktok", "instagram_reels"]
+  },
+  "sources": {
+    "youtube_channels": [
+      {
+        "name": "TJR Trades",
+        "handle": "@TJRTrades",
+        "url": "https://www.youtube.com/@TJRTrades/videos"
+      },
+      {
+        "name": "TJR",
+        "handle": "@TRichesTrades",
+        "url": "https://www.youtube.com/@TRichesTrades/videos"
+      }
+    ],
+    "max_source_videos_per_run": 3,
+    "max_video_age_days": 14,
+    "min_source_duration_seconds": 120
+  },
+  "clipping": {
+    "min_clip_seconds": 18,
+    "max_clip_seconds": 55,
+    "clips_per_source_video": 2,
+    "max_uploads_per_run": 2,
+    "output_width": 1080,
+    "output_height": 1920,
+    "fps": 30,
+    "burn_captions": true,
+    "caption_font_size": 52,
+    "crop_mode": "center_zoom_with_blur_bg"
+  },
+  "compliance": {
+    "language": "en",
+    "require_hashtag": true,
+    "forbid_watermarks": true,
+    "blocked_keywords": [
+      "scam",
+      "scammer",
+      "fraud",
+      "exposed",
+      "fake guru",
+      "hate",
+      "lawsuit"
+    ],
+    "default_tags": [
+      "TJR",
+      "TJRTrades",
+      "daytrading",
+      "trading",
+      "futures",
+      "mindset",
+      "shorts"
+    ]
+  },
+  "storage": {
+    "provider": "auto",
+    "folder": "TJR-Clips",
+    "github_release_tag": "tjr-clips-vault",
+    "github_release_fallback": true
+  },
+  "youtube_upload": {
+    "enabled": false,
+    "privacy_status": "public",
+    "category_id": "22",
+    "made_for_kids": false,
+    "title_suffix": "#TJR #Shorts",
+    "description_template": "{hook}\n\nClipped from {source_channel} ({source_url})\n\n#TJR #TJRTrades #Trading #DayTrading #Shorts"
+  }
+}

@@ -1,0 +1,19 @@
+name: Deploy GitHub Pages Dashboard
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "docs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy-pages:
+    uses: ./.github/workflows/_deploy-pages.yml
