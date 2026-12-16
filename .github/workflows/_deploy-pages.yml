@@ -24,15 +24,15 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Checkout preview-media MP4s for browser player
-        uses: actions/checkout@v4
-        continue-on-error: true
-        with:
-          ref: preview-media
-          path: docs/previews
-
-      - name: Clean preview git metadata
-        run: rm -rf docs/previews/.git
+      - name: Fetch preview-media MP4s for browser player (if branch exists)
+        run: |
+          rm -rf docs/previews
+          if git ls-remote --exit-code --heads origin preview-media >/dev/null 2>&1; then
+            git clone --depth 1 --branch preview-media "https://github.com/${{ github.repository }}.git" docs/previews
+            rm -rf docs/previews/.git
+          else
+            mkdir -p docs/previews
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
