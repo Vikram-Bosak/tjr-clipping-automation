@@ -19,10 +19,38 @@
       "subscribers": "43.1 thousand subscribers",
       "recent_count": 15,
       "latest_video_title": "#tjr #tjrtrades",
-      "latest_published_utc": "2026-12-19T09:37:05+00:00"
+      "latest_published_utc": "2026-12-19T15:25:38+00:00"
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "zAijVgfzJoE",
+      "title": "#tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=zAijVgfzJoE",
+      "thumbnail": "https://i.ytimg.com/vi/zAijVgfzJoE/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-19T15:25:38+00:00",
+      "upload_date": "20261219",
+      "usa_date": "2026-12-19",
+      "usa_time": "10:25 AM EST",
+      "ist_date": "2026-12-19",
+      "ist_time": "08:55 PM IST"
+    },
+    {
+      "video_id": "VmcP7zdYlQ0",
+      "title": "AI is Taking OVER! #tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=VmcP7zdYlQ0",
+      "thumbnail": "https://i.ytimg.com/vi/VmcP7zdYlQ0/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-19T11:57:44+00:00",
+      "upload_date": "20261219",
+      "usa_date": "2026-12-19",
+      "usa_time": "06:57 AM EST",
+      "ist_date": "2026-12-19",
+      "ist_time": "05:27 PM IST"
+    },
     {
       "video_id": "v7LWbZEYAKM",
       "title": "#tjr #tjrtrades",
@@ -234,20 +262,6 @@
       "ist_time": "02:30 PM IST"
     },
     {
-      "video_id": "gSQrO-zCZHQ",
-      "title": "#tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=gSQrO-zCZHQ",
-      "thumbnail": "https://i.ytimg.com/vi/gSQrO-zCZHQ/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-18T07:00:39+00:00",
-      "upload_date": "20261218",
-      "usa_date": "2026-12-18",
-      "usa_time": "02:00 AM EST",
-      "ist_date": "2026-12-18",
-      "ist_time": "12:30 PM IST"
-    },
-    {
       "video_id": "Jbks6azLnFY",
       "title": "Are we cooked? #tjrtrades #tjr",
       "url": "https://www.youtube.com/watch?v=Jbks6azLnFY",
@@ -260,20 +274,6 @@
       "usa_time": "12:57 AM EST",
       "ist_date": "2026-12-18",
       "ist_time": "11:27 AM IST"
-    },
-    {
-      "video_id": "uPts8ziCcY8",
-      "title": "#tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=uPts8ziCcY8",
-      "thumbnail": "https://i.ytimg.com/vi/uPts8ziCcY8/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-18T05:00:27+00:00",
-      "upload_date": "20261218",
-      "usa_date": "2026-12-18",
-      "usa_time": "12:00 AM EST",
-      "ist_date": "2026-12-18",
-      "ist_time": "10:30 AM IST"
     },
     {
       "video_id": "krrjVK7acP0",
@@ -446,6 +446,39 @@
   ],
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-19T16-50-59+00-00",
+      "started_at": "2026-12-19T16:50:59+00:00",
+      "finished_at": "2026-12-19T16:51:06+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-19T16:51:00+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-19T16:51:04+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-19T16:51:05+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-19T11-45-58+00-00",
       "started_at": "2026-12-19T11:45:58+00:00",
@@ -867,5 +900,5 @@
       "detail": "Paused (Phase 2 — MEGA + Player active)"
     }
   },
-  "updated_at": "2026-12-19T11:46:06+00:00"
+  "updated_at": "2026-12-19T16:51:06+00:00"
 }
