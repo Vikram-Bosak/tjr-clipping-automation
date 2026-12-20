@@ -19,10 +19,38 @@
       "subscribers": "43.2 thousand subscribers",
       "recent_count": 15,
       "latest_video_title": "#tjr #tjrtrades",
-      "latest_published_utc": "2026-12-20T10:00:07+00:00"
+      "latest_published_utc": "2026-12-20T17:00:22+00:00"
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "vQWHo0Xeh8Q",
+      "title": "#tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=vQWHo0Xeh8Q",
+      "thumbnail": "https://i.ytimg.com/vi/vQWHo0Xeh8Q/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-20T17:00:22+00:00",
+      "upload_date": "20261220",
+      "usa_date": "2026-12-20",
+      "usa_time": "12:00 PM EST",
+      "ist_date": "2026-12-20",
+      "ist_time": "10:30 PM IST"
+    },
+    {
+      "video_id": "TRJ4v_KokTQ",
+      "title": "#tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=TRJ4v_KokTQ",
+      "thumbnail": "https://i.ytimg.com/vi/TRJ4v_KokTQ/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-20T14:00:29+00:00",
+      "upload_date": "20261220",
+      "usa_date": "2026-12-20",
+      "usa_time": "09:00 AM EST",
+      "ist_date": "2026-12-20",
+      "ist_time": "07:30 PM IST"
+    },
     {
       "video_id": "vkS8it3MWbE",
       "title": "#tjr #tjrtrades",
@@ -262,20 +290,6 @@
       "ist_time": "05:00 AM IST"
     },
     {
-      "video_id": "pm9C6VM0A7s",
-      "title": "#tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=pm9C6VM0A7s",
-      "thumbnail": "https://i.ytimg.com/vi/pm9C6VM0A7s/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-18T23:00:03+00:00",
-      "upload_date": "20261218",
-      "usa_date": "2026-12-18",
-      "usa_time": "06:00 PM EST",
-      "ist_date": "2026-12-19",
-      "ist_time": "04:30 AM IST"
-    },
-    {
       "video_id": "W9P0CzcZjIY",
       "title": "World Tour coming soon #tjrtrades #tjr",
       "url": "https://www.youtube.com/watch?v=W9P0CzcZjIY",
@@ -288,20 +302,6 @@
       "usa_time": "04:58 PM EST",
       "ist_date": "2026-12-19",
       "ist_time": "03:28 AM IST"
-    },
-    {
-      "video_id": "ogWjB44USao",
-      "title": "I Talked to Satoshi Nakamoto",
-      "url": "https://www.youtube.com/watch?v=ogWjB44USao",
-      "thumbnail": "https://i.ytimg.com/vi/ogWjB44USao/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-18T21:30:25+00:00",
-      "upload_date": "20261218",
-      "usa_date": "2026-12-18",
-      "usa_time": "04:30 PM EST",
-      "ist_date": "2026-12-19",
-      "ist_time": "03:00 AM IST"
     },
     {
       "video_id": "Jbks6azLnFY",
@@ -446,6 +446,39 @@
   ],
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-20T17-05-28+00-00",
+      "started_at": "2026-12-20T17:05:28+00:00",
+      "finished_at": "2026-12-20T17:05:36+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-20T17:05:30+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-20T17:05:33+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-20T17:05:35+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-20T11-53-29+00-00",
       "started_at": "2026-12-20T11:53:29+00:00",
@@ -999,5 +1032,5 @@
       "detail": "Paused (Phase 2 — MEGA + Player active)"
     }
   },
-  "updated_at": "2026-12-20T11:53:36+00:00"
+  "updated_at": "2026-12-20T17:05:36+00:00"
 }
