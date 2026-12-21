@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T04:02:34+00:00",
+  "generated_at": "2026-12-21T04:57:15+00:00",
   "campaign": {
     "name": "TJR Reach Clipping Campaign",
     "campaign_url": "https://reachclipping.com/TJR",
@@ -36,12 +36,10 @@
     {
       "name": "TJR Trades",
       "handle": "@TJRTrades",
-      "channel_id": "UCGHBUXjDCeiIXNdKR0HUZnA",
-      "url": "https://www.youtube.com/@TJRTrades",
-      "subscribers": "1.83 million subscribers",
-      "recent_count": 15,
-      "latest_video_title": "Would you vote for him? #tjr #tjrtrades",
-      "latest_published_utc": "2026-12-20T17:58:54+00:00"
+      "url": "https://www.youtube.com/@TJRTrades/videos",
+      "subscribers": "Unavailable",
+      "recent_count": 0,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     {
       "name": "TJR",
@@ -51,10 +49,38 @@
       "subscribers": "43.2 thousand subscribers",
       "recent_count": 15,
       "latest_video_title": "#tjr #tjrtrades",
-      "latest_published_utc": "2026-12-20T21:00:07+00:00"
+      "latest_published_utc": "2026-12-21T02:00:36+00:00"
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "CHrPzNRTfPE",
+      "title": "#tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=CHrPzNRTfPE",
+      "thumbnail": "https://i.ytimg.com/vi/CHrPzNRTfPE/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-21T02:00:36+00:00",
+      "upload_date": "20261221",
+      "usa_date": "2026-12-20",
+      "usa_time": "09:00 PM EST",
+      "ist_date": "2026-12-21",
+      "ist_time": "07:30 AM IST"
+    },
+    {
+      "video_id": "W9XiC-R2p-U",
+      "title": "#tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=W9XiC-R2p-U",
+      "thumbnail": "https://i.ytimg.com/vi/W9XiC-R2p-U/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-20T23:00:33+00:00",
+      "upload_date": "20261220",
+      "usa_date": "2026-12-20",
+      "usa_time": "06:00 PM EST",
+      "ist_date": "2026-12-21",
+      "ist_time": "04:30 AM IST"
+    },
     {
       "video_id": "B0gVU1hdpSE",
       "title": "#tjr #tjrtrades",
@@ -82,34 +108,6 @@
       "usa_time": "03:24 PM EST",
       "ist_date": "2026-12-21",
       "ist_time": "01:54 AM IST"
-    },
-    {
-      "video_id": "GAjClxFSDRs",
-      "title": "Would you vote for him? #tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=GAjClxFSDRs",
-      "thumbnail": "https://i.ytimg.com/vi/GAjClxFSDRs/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-20T17:58:54+00:00",
-      "upload_date": "20261220",
-      "usa_date": "2026-12-20",
-      "usa_time": "12:58 PM EST",
-      "ist_date": "2026-12-20",
-      "ist_time": "11:28 PM IST"
-    },
-    {
-      "video_id": "A7cKKRAxFEk",
-      "title": "7 Principles For Teenagers To Become Millionaires",
-      "url": "https://www.youtube.com/watch?v=A7cKKRAxFEk",
-      "thumbnail": "https://i.ytimg.com/vi/A7cKKRAxFEk/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-20T17:30:00+00:00",
-      "upload_date": "20261220",
-      "usa_date": "2026-12-20",
-      "usa_time": "12:30 PM EST",
-      "ist_date": "2026-12-20",
-      "ist_time": "11:00 PM IST"
     },
     {
       "video_id": "vQWHo0Xeh8Q",
@@ -168,20 +166,6 @@
       "ist_time": "12:30 PM IST"
     },
     {
-      "video_id": "B4Fz0-bSJZ0",
-      "title": "Happy holidays #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=B4Fz0-bSJZ0",
-      "thumbnail": "https://i.ytimg.com/vi/B4Fz0-bSJZ0/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-20T06:52:45+00:00",
-      "upload_date": "20261220",
-      "usa_date": "2026-12-20",
-      "usa_time": "01:52 AM EST",
-      "ist_date": "2026-12-20",
-      "ist_time": "12:22 PM IST"
-    },
-    {
       "video_id": "8uGcx3NcpYY",
       "title": "#tjr #tjrtrades",
       "url": "https://www.youtube.com/watch?v=8uGcx3NcpYY",
@@ -210,20 +194,6 @@
       "ist_time": "07:30 AM IST"
     },
     {
-      "video_id": "lCCDanj9O7Y",
-      "title": "Had to #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=lCCDanj9O7Y",
-      "thumbnail": "https://i.ytimg.com/vi/lCCDanj9O7Y/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-20T01:55:08+00:00",
-      "upload_date": "20261220",
-      "usa_date": "2026-12-19",
-      "usa_time": "08:55 PM EST",
-      "ist_date": "2026-12-20",
-      "ist_time": "07:25 AM IST"
-    },
-    {
       "video_id": "DAfCwkckG7k",
       "title": "CLAV IS RIGHT.. #tjr  #tjrtrades",
       "url": "https://www.youtube.com/watch?v=DAfCwkckG7k",
@@ -250,20 +220,6 @@
       "usa_time": "04:15 PM EST",
       "ist_date": "2026-12-20",
       "ist_time": "02:45 AM IST"
-    },
-    {
-      "video_id": "ltok8ajYxu8",
-      "title": "Insane #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=ltok8ajYxu8",
-      "thumbnail": "https://i.ytimg.com/vi/ltok8ajYxu8/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-19T19:56:44+00:00",
-      "upload_date": "20261219",
-      "usa_date": "2026-12-19",
-      "usa_time": "02:56 PM EST",
-      "ist_date": "2026-12-20",
-      "ist_time": "01:26 AM IST"
     },
     {
       "video_id": "IxV9_79-Gn8",
@@ -306,174 +262,6 @@
       "usa_time": "10:25 AM EST",
       "ist_date": "2026-12-19",
       "ist_time": "08:55 PM IST"
-    },
-    {
-      "video_id": "VmcP7zdYlQ0",
-      "title": "AI is Taking OVER! #tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=VmcP7zdYlQ0",
-      "thumbnail": "https://i.ytimg.com/vi/VmcP7zdYlQ0/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-19T11:57:44+00:00",
-      "upload_date": "20261219",
-      "usa_date": "2026-12-19",
-      "usa_time": "06:57 AM EST",
-      "ist_date": "2026-12-19",
-      "ist_time": "05:27 PM IST"
-    },
-    {
-      "video_id": "v7LWbZEYAKM",
-      "title": "#tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=v7LWbZEYAKM",
-      "thumbnail": "https://i.ytimg.com/vi/v7LWbZEYAKM/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-19T09:37:05+00:00",
-      "upload_date": "20261219",
-      "usa_date": "2026-12-19",
-      "usa_time": "04:37 AM EST",
-      "ist_date": "2026-12-19",
-      "ist_time": "03:07 PM IST"
-    },
-    {
-      "video_id": "ec99pKEEaJ0",
-      "title": "Real #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=ec99pKEEaJ0",
-      "thumbnail": "https://i.ytimg.com/vi/ec99pKEEaJ0/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-19T04:00:08+00:00",
-      "upload_date": "20261219",
-      "usa_date": "2026-12-18",
-      "usa_time": "11:00 PM EST",
-      "ist_date": "2026-12-19",
-      "ist_time": "09:30 AM IST"
-    },
-    {
-      "video_id": "W9P0CzcZjIY",
-      "title": "World Tour coming soon #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=W9P0CzcZjIY",
-      "thumbnail": "https://i.ytimg.com/vi/W9P0CzcZjIY/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-18T21:58:08+00:00",
-      "upload_date": "20261218",
-      "usa_date": "2026-12-18",
-      "usa_time": "04:58 PM EST",
-      "ist_date": "2026-12-19",
-      "ist_time": "03:28 AM IST"
-    },
-    {
-      "video_id": "Jbks6azLnFY",
-      "title": "Are we cooked? #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=Jbks6azLnFY",
-      "thumbnail": "https://i.ytimg.com/vi/Jbks6azLnFY/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-18T05:57:57+00:00",
-      "upload_date": "20261218",
-      "usa_date": "2026-12-18",
-      "usa_time": "12:57 AM EST",
-      "ist_date": "2026-12-18",
-      "ist_time": "11:27 AM IST"
-    },
-    {
-      "video_id": "krrjVK7acP0",
-      "title": "Gotta be #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=krrjVK7acP0",
-      "thumbnail": "https://i.ytimg.com/vi/krrjVK7acP0/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-17T17:57:14+00:00",
-      "upload_date": "20261217",
-      "usa_date": "2026-12-17",
-      "usa_time": "12:57 PM EST",
-      "ist_date": "2026-12-17",
-      "ist_time": "11:27 PM IST"
-    },
-    {
-      "video_id": "hvhXKKv7yPE",
-      "title": "Run it #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=hvhXKKv7yPE",
-      "thumbnail": "https://i.ytimg.com/vi/hvhXKKv7yPE/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-17T06:56:45+00:00",
-      "upload_date": "20261217",
-      "usa_date": "2026-12-17",
-      "usa_time": "01:56 AM EST",
-      "ist_date": "2026-12-17",
-      "ist_time": "12:26 PM IST"
-    },
-    {
-      "video_id": "gKF383AoHoM",
-      "title": "He’s got it #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=gKF383AoHoM",
-      "thumbnail": "https://i.ytimg.com/vi/gKF383AoHoM/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-16T23:59:45+00:00",
-      "upload_date": "20261216",
-      "usa_date": "2026-12-16",
-      "usa_time": "06:59 PM EST",
-      "ist_date": "2026-12-17",
-      "ist_time": "05:29 AM IST"
-    },
-    {
-      "video_id": "jYr-CMuirE8",
-      "title": "Keep going #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=jYr-CMuirE8",
-      "thumbnail": "https://i.ytimg.com/vi/jYr-CMuirE8/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-16T17:02:59+00:00",
-      "upload_date": "20261216",
-      "usa_date": "2026-12-16",
-      "usa_time": "12:02 PM EST",
-      "ist_date": "2026-12-16",
-      "ist_time": "10:32 PM IST"
-    },
-    {
-      "video_id": "5gB_xiugdMg",
-      "title": "I Bought A Stranger His Dream Car",
-      "url": "https://www.youtube.com/watch?v=5gB_xiugdMg",
-      "thumbnail": "https://i.ytimg.com/vi/5gB_xiugdMg/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-16T17:00:47+00:00",
-      "upload_date": "20261216",
-      "usa_date": "2026-12-16",
-      "usa_time": "12:00 PM EST",
-      "ist_date": "2026-12-16",
-      "ist_time": "10:30 PM IST"
-    },
-    {
-      "video_id": "AnC0PSQru0M",
-      "title": "He’s real for that #tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=AnC0PSQru0M",
-      "thumbnail": "https://i.ytimg.com/vi/AnC0PSQru0M/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-16T05:01:51+00:00",
-      "upload_date": "20261216",
-      "usa_date": "2026-12-16",
-      "usa_time": "12:01 AM EST",
-      "ist_date": "2026-12-16",
-      "ist_time": "10:31 AM IST"
-    },
-    {
-      "video_id": "aQVHdIFclYo",
-      "title": "Thank god #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=aQVHdIFclYo",
-      "thumbnail": "https://i.ytimg.com/vi/aQVHdIFclYo/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-16T00:55:03+00:00",
-      "upload_date": "20261216",
-      "usa_date": "2026-12-15",
-      "usa_time": "07:55 PM EST",
-      "ist_date": "2026-12-16",
-      "ist_time": "06:25 AM IST"
     }
   ],
   "summary": {
@@ -482,13 +270,13 @@
     "total_uploaded": 0,
     "total_rejected": 0,
     "total_dry_run": 0,
-    "total_discovered": 30,
+    "total_discovered": 15,
     "total_views": 0,
     "mvr_eligible_count": 0,
     "estimated_earnings_usd": 0,
-    "total_runs": 18,
+    "total_runs": 19,
     "last_run_status": "failed",
-    "last_run_at": "2026-12-20T21:21:36+00:00"
+    "last_run_at": "2026-12-21T04:57:15+00:00"
   },
   "pipeline_stages": {
     "discovery": {
@@ -522,6 +310,39 @@
   },
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-21T04-57-08+00-00",
+      "started_at": "2026-12-21T04:57:08+00:00",
+      "finished_at": "2026-12-21T04:57:15+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-21T04:57:09+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-21T04:57:12+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 15 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-21T04:57:14+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-20T21-21-28+00-00",
       "started_at": "2026-12-20T21:21:28+00:00",
