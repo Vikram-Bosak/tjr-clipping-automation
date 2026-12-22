@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T13:31:51+00:00",
+  "generated_at": "2026-12-22T13:47:34+00:00",
   "campaign": {
     "name": "TJR Reach Clipping Campaign",
     "campaign_url": "https://reachclipping.com/TJR",
@@ -486,34 +486,34 @@
     "total_views": 0,
     "mvr_eligible_count": 0,
     "estimated_earnings_usd": 0,
-    "total_runs": 21,
-    "last_run_status": "failed",
-    "last_run_at": "2026-12-22T00:18:18+00:00"
+    "total_runs": 22,
+    "last_run_status": "no_new_videos",
+    "last_run_at": "2026-12-22T13:47:34+00:00"
   },
   "pipeline_stages": {
     "discovery": {
-      "status": "failed",
-      "detail": "YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+      "status": "done",
+      "detail": "RSS indexed 30 videos — 0 unclipped"
     },
     "download": {
-      "status": "pending",
-      "detail": "Waiting for discovery"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "scoring": {
-      "status": "pending",
-      "detail": "Waiting for download"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "compliance": {
-      "status": "pending",
-      "detail": "Waiting for clip scoring"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "editing": {
-      "status": "pending",
-      "detail": "Waiting for compliance check"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "storage": {
-      "status": "pending",
-      "detail": "Target: mega + Browser Player"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "youtube_upload": {
       "status": "paused",
@@ -522,6 +522,219 @@
   },
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-22T13-46-43+00-00",
+      "started_at": "2026-12-22T13:46:43+00:00",
+      "finished_at": "2026-12-22T13:47:34+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "no_new_videos",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "No new long-form TJR videos found within age/duration window.",
+      "events": [
+        {
+          "time": "2026-12-22T13:46:45+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-22T13:46:48+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "0KuxVs_XnO8: ERROR: [youtube] 0KuxVs_XnO8: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "EDeQJ5Yr9TE: ERROR: [youtube] EDeQJ5Yr9TE: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "y1e-opPGHHM: ERROR: [youtube] y1e-opPGHHM: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "baIlkTy68Po: ERROR: [youtube] baIlkTy68Po: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "dsatW6HjtEA: ERROR: [youtube] dsatW6HjtEA: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "XW4xPbjIC9s: ERROR: [youtube] XW4xPbjIC9s: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "aPj5My_JVDo: ERROR: [youtube] aPj5My_JVDo: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "fCU_iqxfskg: ERROR: [youtube] fCU_iqxfskg: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "4Tyi-j_qRQ4: ERROR: [youtube] 4Tyi-j_qRQ4: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "C_B9pKT1qmg: ERROR: [youtube] C_B9pKT1qmg: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "zakEjmzWmtw: ERROR: [youtube] zakEjmzWmtw: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "OBNpzY41v14: ERROR: [youtube] OBNpzY41v14: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "CN6t-8TLZ1w: ERROR: [youtube] CN6t-8TLZ1w: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "-kV0NZMuiHg: ERROR: [youtube] -kV0NZMuiHg: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "brpdLuoBaUQ: ERROR: [youtube] brpdLuoBaUQ: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "A45T2k1Gh2o: ERROR: [youtube] A45T2k1Gh2o: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "xok7krB7Afg: ERROR: [youtube] xok7krB7Afg: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "aFN-h4nKj0U: ERROR: [youtube] aFN-h4nKj0U: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "76W8GJ5KI8s: ERROR: [youtube] 76W8GJ5KI8s: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "RcYSu2_PbjU: ERROR: [youtube] RcYSu2_PbjU: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "7yZayT4sQ3A: ERROR: [youtube] 7yZayT4sQ3A: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "RDHv8Y-SMlE: ERROR: [youtube] RDHv8Y-SMlE: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "AvHwjLfIito: ERROR: [youtube] AvHwjLfIito: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "WBe3x4g_dgk: ERROR: [youtube] WBe3x4g_dgk: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "nNIBmr_L-AU: ERROR: [youtube] nNIBmr_L-AU: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "m3hnGXuFg5s: ERROR: [youtube] m3hnGXuFg5s: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "GAjClxFSDRs: ERROR: [youtube] GAjClxFSDRs: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "A7cKKRAxFEk: ERROR: [youtube] A7cKKRAxFEk: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "B4Fz0-bSJZ0: ERROR: [youtube] B4Fz0-bSJZ0: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "lCCDanj9O7Y: ERROR: [youtube] lCCDanj9O7Y: This content isn’t available."
+        },
+        {
+          "time": "2026-12-22T13:47:33+00:00",
+          "level": "info",
+          "step": "discover",
+          "detail": "No new long-form TJR videos found within age/duration window."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-22T00-18-10+00-00",
       "started_at": "2026-12-22T00:18:10+00:00",
