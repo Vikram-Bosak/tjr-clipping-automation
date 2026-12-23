@@ -8,8 +8,8 @@
       "url": "https://www.youtube.com/@TJRTrades",
       "subscribers": "1.83 million subscribers",
       "recent_count": 15,
-      "latest_video_title": "New spawn point #tjr #tjrtrades",
-      "latest_published_utc": "2026-12-23T05:55:18+00:00"
+      "latest_video_title": "The method #tjrtrades #tjr",
+      "latest_published_utc": "2026-12-23T20:00:31+00:00"
     },
     {
       "name": "TJR",
@@ -23,6 +23,20 @@
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "I_VoN6vyt4I",
+      "title": "The method #tjrtrades #tjr",
+      "url": "https://www.youtube.com/watch?v=I_VoN6vyt4I",
+      "thumbnail": "https://i.ytimg.com/vi/I_VoN6vyt4I/hqdefault.jpg",
+      "channel_name": "TJR Trades",
+      "channel_handle": "@TJRTrades",
+      "published_utc": "2026-12-23T20:00:31+00:00",
+      "upload_date": "20261223",
+      "usa_date": "2026-12-23",
+      "usa_time": "03:00 PM EST",
+      "ist_date": "2026-12-24",
+      "ist_time": "01:30 AM IST"
+    },
     {
       "video_id": "fwYtle9GlHw",
       "title": "#tjr #tjrtrades #trading",
@@ -428,24 +442,43 @@
       "usa_time": "12:54 PM EST",
       "ist_date": "2026-12-22",
       "ist_time": "11:24 PM IST"
-    },
-    {
-      "video_id": "vc5SRkdZ3V0",
-      "title": "All makes sense #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=vc5SRkdZ3V0",
-      "thumbnail": "https://i.ytimg.com/vi/vc5SRkdZ3V0/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-22T17:00:10+00:00",
-      "upload_date": "20261222",
-      "usa_date": "2026-12-22",
-      "usa_time": "12:00 PM EST",
-      "ist_date": "2026-12-22",
-      "ist_time": "10:30 PM IST"
     }
   ],
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-23T22-45-14+00-00",
+      "started_at": "2026-12-23T22:45:14+00:00",
+      "finished_at": "2026-12-23T22:45:21+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-23T22:45:16+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-23T22:45:19+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-23T22:45:20+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-23T13-28-33+00-00",
       "started_at": "2026-12-23T13:28:33+00:00",
@@ -1476,5 +1509,5 @@
       "detail": "Paused (Phase 2 — MEGA + Player active)"
     }
   },
-  "updated_at": "2026-12-23T13:28:41+00:00"
+  "updated_at": "2026-12-23T22:45:21+00:00"
 }
