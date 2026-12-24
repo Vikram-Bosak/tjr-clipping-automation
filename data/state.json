@@ -447,6 +447,39 @@
   "clips": [],
   "runs": [
     {
+      "run_id": "run_2026-12-24T22-39-19+00-00",
+      "started_at": "2026-12-24T22:39:19+00:00",
+      "finished_at": "2026-12-24T22:39:27+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-24T22:39:20+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-24T22:39:25+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-24T22:39:27+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
+    {
       "run_id": "run_2026-12-24T13-36-13+00-00",
       "started_at": "2026-12-24T13:36:13+00:00",
       "finished_at": "2026-12-24T13:36:22+00:00",
@@ -1575,5 +1608,5 @@
       "detail": "Paused (Phase 2 — MEGA + Player active)"
     }
   },
-  "updated_at": "2026-12-24T13:36:22+00:00"
+  "updated_at": "2026-12-24T22:39:27+00:00"
 }
