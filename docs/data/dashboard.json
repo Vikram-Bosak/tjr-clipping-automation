@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T04:40:53+00:00",
+  "generated_at": "2026-12-26T05:25:03+00:00",
   "campaign": {
     "name": "TJR Reach Clipping Campaign",
     "campaign_url": "https://reachclipping.com/TJR",
@@ -50,11 +50,39 @@
       "url": "https://www.youtube.com/@TRichesTrades",
       "subscribers": "43.3 thousand subscribers",
       "recent_count": 15,
-      "latest_video_title": "It was PENGS #tjr #tjrtrades #bitcoin",
-      "latest_published_utc": "2026-12-25T22:30:35+00:00"
+      "latest_video_title": "Does CASHGRABBER make more than TJR #tjr #tjrtrades",
+      "latest_published_utc": "2026-12-26T03:30:21+00:00"
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "ScdD4YfTYtI",
+      "title": "Does CASHGRABBER make more than TJR #tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=ScdD4YfTYtI",
+      "thumbnail": "https://i.ytimg.com/vi/ScdD4YfTYtI/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-26T03:30:21+00:00",
+      "upload_date": "20261226",
+      "usa_date": "2026-12-25",
+      "usa_time": "10:30 PM EST",
+      "ist_date": "2026-12-26",
+      "ist_time": "09:00 AM IST"
+    },
+    {
+      "video_id": "QNfnrvQ3Ujo",
+      "title": "How TJR got more tips doing DoorDash #tjr #tjrtrades",
+      "url": "https://www.youtube.com/watch?v=QNfnrvQ3Ujo",
+      "thumbnail": "https://i.ytimg.com/vi/QNfnrvQ3Ujo/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-26T01:00:27+00:00",
+      "upload_date": "20261226",
+      "usa_date": "2026-12-25",
+      "usa_time": "08:00 PM EST",
+      "ist_date": "2026-12-26",
+      "ist_time": "06:30 AM IST"
+    },
     {
       "video_id": "ES6M1oAB4LA",
       "title": "It was PENGS #tjr #tjrtrades #bitcoin",
@@ -446,34 +474,6 @@
       "usa_time": "03:29 PM EST",
       "ist_date": "2026-12-23",
       "ist_time": "01:59 AM IST"
-    },
-    {
-      "video_id": "EEIEpOl7HSg",
-      "title": "U choose #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=EEIEpOl7HSg",
-      "thumbnail": "https://i.ytimg.com/vi/EEIEpOl7HSg/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-22T20:28:48+00:00",
-      "upload_date": "20261222",
-      "usa_date": "2026-12-22",
-      "usa_time": "03:28 PM EST",
-      "ist_date": "2026-12-23",
-      "ist_time": "01:58 AM IST"
-    },
-    {
-      "video_id": "feEw4owyHTA",
-      "title": "The end goal #tjrtrades #tjr 1",
-      "url": "https://www.youtube.com/watch?v=feEw4owyHTA",
-      "thumbnail": "https://i.ytimg.com/vi/feEw4owyHTA/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-22T20:28:38+00:00",
-      "upload_date": "20261222",
-      "usa_date": "2026-12-22",
-      "usa_time": "03:28 PM EST",
-      "ist_date": "2026-12-23",
-      "ist_time": "01:58 AM IST"
     }
   ],
   "summary": {
@@ -486,9 +486,9 @@
     "total_views": 0,
     "mvr_eligible_count": 0,
     "estimated_earnings_usd": 0,
-    "total_runs": 32,
+    "total_runs": 33,
     "last_run_status": "failed",
-    "last_run_at": "2026-12-25T22:39:51+00:00"
+    "last_run_at": "2026-12-26T05:25:03+00:00"
   },
   "pipeline_stages": {
     "discovery": {
@@ -522,6 +522,39 @@
   },
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-26T05-24-54+00-00",
+      "started_at": "2026-12-26T05:24:54+00:00",
+      "finished_at": "2026-12-26T05:25:03+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-26T05:24:55+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-26T05:25:00+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-26T05:25:02+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-25T22-39-45+00-00",
       "started_at": "2026-12-25T22:39:45+00:00",
@@ -1653,39 +1686,6 @@
         },
         {
           "time": "2026-12-16T20:57:34+00:00",
-          "level": "error",
-          "step": "pipeline",
-          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
-        }
-      ]
-    },
-    {
-      "run_id": "run_2026-12-16T08-26-43+00-00",
-      "started_at": "2026-12-16T08:26:43+00:00",
-      "finished_at": "2026-12-16T08:26:52+00:00",
-      "mode": "auto",
-      "dry_run": false,
-      "status": "failed",
-      "source_videos_checked": 0,
-      "clips_extracted": 0,
-      "clips_stored": 0,
-      "clips_uploaded": 0,
-      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
-      "events": [
-        {
-          "time": "2026-12-16T08:26:45+00:00",
-          "level": "info",
-          "step": "mode",
-          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
-        },
-        {
-          "time": "2026-12-16T08:26:49+00:00",
-          "level": "info",
-          "step": "rss",
-          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
-        },
-        {
-          "time": "2026-12-16T08:26:51+00:00",
           "level": "error",
           "step": "pipeline",
           "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
