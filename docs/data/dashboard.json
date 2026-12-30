@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T20:33:52+00:00",
+  "generated_at": "2026-12-30T23:28:58+00:00",
   "campaign": {
     "name": "TJR Reach Clipping Campaign",
     "campaign_url": "https://reachclipping.com/TJR",
@@ -40,21 +40,63 @@
       "url": "https://www.youtube.com/@TJRTrades",
       "subscribers": "1.84 million subscribers",
       "recent_count": 15,
-      "latest_video_title": "OG TJR #tjr #tjrtrades",
-      "latest_published_utc": "2026-12-26T13:45:46+00:00"
+      "latest_video_title": "#tjr",
+      "latest_published_utc": "2026-12-30T19:00:16+00:00"
     },
     {
       "name": "TJR",
       "handle": "@TRichesTrades",
       "channel_id": "UCZen39LQJPx04GjPj7FOMcw",
       "url": "https://www.youtube.com/@TRichesTrades",
-      "subscribers": "43.3 thousand subscribers",
+      "subscribers": "43.4 thousand subscribers",
       "recent_count": 15,
       "latest_video_title": "W FIT #tjr #tjrtrades #trading",
       "latest_published_utc": "2026-12-27T15:07:54+00:00"
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "kTE9hB6DjH4",
+      "title": "#tjr",
+      "url": "https://www.youtube.com/watch?v=kTE9hB6DjH4",
+      "thumbnail": "https://i.ytimg.com/vi/kTE9hB6DjH4/hqdefault.jpg",
+      "channel_name": "TJR Trades",
+      "channel_handle": "@TJRTrades",
+      "published_utc": "2026-12-30T19:00:16+00:00",
+      "upload_date": "20261230",
+      "usa_date": "2026-12-30",
+      "usa_time": "02:00 PM EST",
+      "ist_date": "2026-12-31",
+      "ist_time": "12:30 AM IST"
+    },
+    {
+      "video_id": "-pT8dbYAzow",
+      "title": "Don’t larp it",
+      "url": "https://www.youtube.com/watch?v=-pT8dbYAzow",
+      "thumbnail": "https://i.ytimg.com/vi/-pT8dbYAzow/hqdefault.jpg",
+      "channel_name": "TJR Trades",
+      "channel_handle": "@TJRTrades",
+      "published_utc": "2026-12-30T18:59:02+00:00",
+      "upload_date": "20261230",
+      "usa_date": "2026-12-30",
+      "usa_time": "01:59 PM EST",
+      "ist_date": "2026-12-31",
+      "ist_time": "12:29 AM IST"
+    },
+    {
+      "video_id": "VPoL46-KhVo",
+      "title": "How To Change Your Life In 365 Days",
+      "url": "https://www.youtube.com/watch?v=VPoL46-KhVo",
+      "thumbnail": "https://i.ytimg.com/vi/VPoL46-KhVo/hqdefault.jpg",
+      "channel_name": "TJR Trades",
+      "channel_handle": "@TJRTrades",
+      "published_utc": "2026-12-30T17:37:05+00:00",
+      "upload_date": "20261230",
+      "usa_date": "2026-12-30",
+      "usa_time": "12:37 PM EST",
+      "ist_date": "2026-12-30",
+      "ist_time": "11:07 PM IST"
+    },
     {
       "video_id": "e_ZCxNpwEtI",
       "title": "W FIT #tjr #tjrtrades #trading",
@@ -378,34 +420,6 @@
       "ist_time": "04:12 PM IST"
     },
     {
-      "video_id": "ZqS6ImP5J7M",
-      "title": "TJR #tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=ZqS6ImP5J7M",
-      "thumbnail": "https://i.ytimg.com/vi/ZqS6ImP5J7M/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-25T10:41:28+00:00",
-      "upload_date": "20261225",
-      "usa_date": "2026-12-25",
-      "usa_time": "05:41 AM EST",
-      "ist_date": "2026-12-25",
-      "ist_time": "04:11 PM IST"
-    },
-    {
-      "video_id": "faYADFJehso",
-      "title": "TJR VS BREZ #tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=faYADFJehso",
-      "thumbnail": "https://i.ytimg.com/vi/faYADFJehso/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-25T10:40:32+00:00",
-      "upload_date": "20261225",
-      "usa_date": "2026-12-25",
-      "usa_time": "05:40 AM EST",
-      "ist_date": "2026-12-25",
-      "ist_time": "04:10 PM IST"
-    },
-    {
       "video_id": "YazCTCi4DUk",
       "title": "OG TJR #tjr #tjrtrades",
       "url": "https://www.youtube.com/watch?v=YazCTCi4DUk",
@@ -418,20 +432,6 @@
       "usa_time": "05:28 AM EST",
       "ist_date": "2026-12-25",
       "ist_time": "03:58 PM IST"
-    },
-    {
-      "video_id": "2uopSd9NxvI",
-      "title": "2027 be ready #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=2uopSd9NxvI",
-      "thumbnail": "https://i.ytimg.com/vi/2uopSd9NxvI/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-23T22:59:47+00:00",
-      "upload_date": "20261223",
-      "usa_date": "2026-12-23",
-      "usa_time": "05:59 PM EST",
-      "ist_date": "2026-12-24",
-      "ist_time": "04:29 AM IST"
     },
     {
       "video_id": "fwYtle9GlHw",
@@ -486,34 +486,34 @@
     "total_views": 0,
     "mvr_eligible_count": 0,
     "estimated_earnings_usd": 0,
-    "total_runs": 45,
-    "last_run_status": "failed",
-    "last_run_at": "2026-12-30T13:59:10+00:00"
+    "total_runs": 46,
+    "last_run_status": "no_new_videos",
+    "last_run_at": "2026-12-30T23:28:58+00:00"
   },
   "pipeline_stages": {
     "discovery": {
-      "status": "failed",
-      "detail": "YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+      "status": "done",
+      "detail": "RSS indexed 30 videos — 0 unclipped"
     },
     "download": {
-      "status": "pending",
-      "detail": "Waiting for discovery"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "scoring": {
-      "status": "pending",
-      "detail": "Waiting for download"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "compliance": {
-      "status": "pending",
-      "detail": "Waiting for clip scoring"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "editing": {
-      "status": "pending",
-      "detail": "Waiting for compliance check"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "storage": {
-      "status": "pending",
-      "detail": "Target: mega + Browser Player"
+      "status": "skipped",
+      "detail": "No new unclipped videos"
     },
     "youtube_upload": {
       "status": "paused",
@@ -522,6 +522,219 @@
   },
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-30T23-28-09+00-00",
+      "started_at": "2026-12-30T23:28:09+00:00",
+      "finished_at": "2026-12-30T23:28:58+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "no_new_videos",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "No new long-form TJR videos found within age/duration window.",
+      "events": [
+        {
+          "time": "2026-12-30T23:28:10+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-30T23:28:13+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "kTE9hB6DjH4: ERROR: [youtube] kTE9hB6DjH4: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "-pT8dbYAzow: ERROR: [youtube] -pT8dbYAzow: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "VPoL46-KhVo: ERROR: [youtube] VPoL46-KhVo: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "e_ZCxNpwEtI: ERROR: [youtube] e_ZCxNpwEtI: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "BrijKLvsdhA: ERROR: [youtube] BrijKLvsdhA: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "vqgNIaawSpU: ERROR: [youtube] vqgNIaawSpU: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "WnICerhj7hY: ERROR: [youtube] WnICerhj7hY: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "CyKRwXWYamQ: ERROR: [youtube] CyKRwXWYamQ: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "iNh2nkp7njM: ERROR: [youtube] iNh2nkp7njM: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "XAbvGBQhp4o: ERROR: [youtube] XAbvGBQhp4o: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "ScdD4YfTYtI: ERROR: [youtube] ScdD4YfTYtI: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "QNfnrvQ3Ujo: ERROR: [youtube] QNfnrvQ3Ujo: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "ES6M1oAB4LA: ERROR: [youtube] ES6M1oAB4LA: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "AAoYKbul12w: ERROR: [youtube] AAoYKbul12w: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "PnF8HDmwpLI: ERROR: [youtube] PnF8HDmwpLI: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "LtsZW2Gm4X0: ERROR: [youtube] LtsZW2Gm4X0: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "tDmpQHx-OyA: ERROR: [youtube] tDmpQHx-OyA: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "Rm-3zdcnQqE: ERROR: [youtube] Rm-3zdcnQqE: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "OSMyHCDiv0A: ERROR: [youtube] OSMyHCDiv0A: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "MAwArGUMcm4: ERROR: [youtube] MAwArGUMcm4: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "sQPaKzuCSbI: ERROR: [youtube] sQPaKzuCSbI: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "wvQVtKBzidk: ERROR: [youtube] wvQVtKBzidk: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "6v6eeE6RfPg: ERROR: [youtube] 6v6eeE6RfPg: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "BgBTVx7Q5do: ERROR: [youtube] BgBTVx7Q5do: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "sXSeO8iQFis: ERROR: [youtube] sXSeO8iQFis: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "H5KPckqI3Zc: ERROR: [youtube] H5KPckqI3Zc: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "YazCTCi4DUk: ERROR: [youtube] YazCTCi4DUk: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "fwYtle9GlHw: ERROR: [youtube] fwYtle9GlHw: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "2x_eByDTrB4: ERROR: [youtube] 2x_eByDTrB4: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "warn",
+          "step": "probe",
+          "detail": "cAbSftCon78: ERROR: [youtube] cAbSftCon78: This content isn’t available."
+        },
+        {
+          "time": "2026-12-30T23:28:57+00:00",
+          "level": "info",
+          "step": "discover",
+          "detail": "No new long-form TJR videos found within age/duration window."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-30T13-57-17+00-00",
       "started_at": "2026-12-30T13:57:17+00:00",
@@ -1653,39 +1866,6 @@
         },
         {
           "time": "2026-12-20T17:05:35+00:00",
-          "level": "error",
-          "step": "pipeline",
-          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
-        }
-      ]
-    },
-    {
-      "run_id": "run_2026-12-20T11-53-29+00-00",
-      "started_at": "2026-12-20T11:53:29+00:00",
-      "finished_at": "2026-12-20T11:53:36+00:00",
-      "mode": "auto",
-      "dry_run": false,
-      "status": "failed",
-      "source_videos_checked": 0,
-      "clips_extracted": 0,
-      "clips_stored": 0,
-      "clips_uploaded": 0,
-      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
-      "events": [
-        {
-          "time": "2026-12-20T11:53:30+00:00",
-          "level": "info",
-          "step": "mode",
-          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
-        },
-        {
-          "time": "2026-12-20T11:53:34+00:00",
-          "level": "info",
-          "step": "rss",
-          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
-        },
-        {
-          "time": "2026-12-20T11:53:35+00:00",
           "level": "error",
           "step": "pipeline",
           "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
