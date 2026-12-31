@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:38:13+00:00",
+  "generated_at": "2026-12-31T23:21:21+00:00",
   "campaign": {
     "name": "TJR Reach Clipping Campaign",
     "campaign_url": "https://reachclipping.com/TJR",
@@ -40,8 +40,8 @@
       "url": "https://www.youtube.com/@TJRTrades",
       "subscribers": "1.84 million subscribers",
       "recent_count": 15,
-      "latest_video_title": "Crazy but true",
-      "latest_published_utc": "2026-12-31T02:25:45+00:00"
+      "latest_video_title": "New indicator #tjr",
+      "latest_published_utc": "2026-12-31T23:05:28+00:00"
     },
     {
       "name": "TJR",
@@ -50,11 +50,67 @@
       "url": "https://www.youtube.com/@TRichesTrades",
       "subscribers": "43.4 thousand subscribers",
       "recent_count": 15,
-      "latest_video_title": "W FIT #tjr #tjrtrades #trading",
-      "latest_published_utc": "2026-12-27T15:07:54+00:00"
+      "latest_video_title": "Good Spanish #tjr",
+      "latest_published_utc": "2026-12-31T22:50:50+00:00"
     }
   ],
   "discovered_videos": [
+    {
+      "video_id": "wPFFQRt8vDo",
+      "title": "New indicator #tjr",
+      "url": "https://www.youtube.com/watch?v=wPFFQRt8vDo",
+      "thumbnail": "https://i.ytimg.com/vi/wPFFQRt8vDo/hqdefault.jpg",
+      "channel_name": "TJR Trades",
+      "channel_handle": "@TJRTrades",
+      "published_utc": "2026-12-31T23:05:28+00:00",
+      "upload_date": "20261231",
+      "usa_date": "2026-12-31",
+      "usa_time": "06:05 PM EST",
+      "ist_date": "2027-01-01",
+      "ist_time": "04:35 AM IST"
+    },
+    {
+      "video_id": "D2MOyZe_UBo",
+      "title": "Good Spanish #tjr",
+      "url": "https://www.youtube.com/watch?v=D2MOyZe_UBo",
+      "thumbnail": "https://i.ytimg.com/vi/D2MOyZe_UBo/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-31T22:50:50+00:00",
+      "upload_date": "20261231",
+      "usa_date": "2026-12-31",
+      "usa_time": "05:50 PM EST",
+      "ist_date": "2027-01-01",
+      "ist_time": "04:20 AM IST"
+    },
+    {
+      "video_id": "zXA3uhUF4y0",
+      "title": "#tjr",
+      "url": "https://www.youtube.com/watch?v=zXA3uhUF4y0",
+      "thumbnail": "https://i.ytimg.com/vi/zXA3uhUF4y0/hqdefault.jpg",
+      "channel_name": "TJR",
+      "channel_handle": "@TRichesTrades",
+      "published_utc": "2026-12-31T22:50:27+00:00",
+      "upload_date": "20261231",
+      "usa_date": "2026-12-31",
+      "usa_time": "05:50 PM EST",
+      "ist_date": "2027-01-01",
+      "ist_time": "04:20 AM IST"
+    },
+    {
+      "video_id": "1zXIZ2GDZ44",
+      "title": "Good Spanish #tjr",
+      "url": "https://www.youtube.com/watch?v=1zXIZ2GDZ44",
+      "thumbnail": "https://i.ytimg.com/vi/1zXIZ2GDZ44/hqdefault.jpg",
+      "channel_name": "TJR Trades",
+      "channel_handle": "@TJRTrades",
+      "published_utc": "2026-12-31T17:59:50+00:00",
+      "upload_date": "20261231",
+      "usa_date": "2026-12-31",
+      "usa_time": "12:59 PM EST",
+      "ist_date": "2026-12-31",
+      "ist_time": "11:29 PM IST"
+    },
     {
       "video_id": "Th0M3YUo9jQ",
       "title": "Crazy but true",
@@ -364,34 +420,6 @@
       "ist_time": "08:46 PM IST"
     },
     {
-      "video_id": "wvQVtKBzidk",
-      "title": "#tjr #tjrtrades",
-      "url": "https://www.youtube.com/watch?v=wvQVtKBzidk",
-      "thumbnail": "https://i.ytimg.com/vi/wvQVtKBzidk/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-25T15:14:30+00:00",
-      "upload_date": "20261225",
-      "usa_date": "2026-12-25",
-      "usa_time": "10:14 AM EST",
-      "ist_date": "2026-12-25",
-      "ist_time": "08:44 PM IST"
-    },
-    {
-      "video_id": "6v6eeE6RfPg",
-      "title": "2027 be ready #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=6v6eeE6RfPg",
-      "thumbnail": "https://i.ytimg.com/vi/6v6eeE6RfPg/hqdefault.jpg",
-      "channel_name": "TJR Trades",
-      "channel_handle": "@TJRTrades",
-      "published_utc": "2026-12-25T15:12:14+00:00",
-      "upload_date": "20261225",
-      "usa_date": "2026-12-25",
-      "usa_time": "10:12 AM EST",
-      "ist_date": "2026-12-25",
-      "ist_time": "08:42 PM IST"
-    },
-    {
       "video_id": "BgBTVx7Q5do",
       "title": "Jake Paul talks about how TJR got so successful #tjr #tjrtrades #jakepaul #doublecoverage",
       "url": "https://www.youtube.com/watch?v=BgBTVx7Q5do",
@@ -446,34 +474,6 @@
       "usa_time": "01:04 AM EST",
       "ist_date": "2026-12-23",
       "ist_time": "11:34 AM IST"
-    },
-    {
-      "video_id": "2x_eByDTrB4",
-      "title": "East Asian Food.. #tjrtrades #tjr",
-      "url": "https://www.youtube.com/watch?v=2x_eByDTrB4",
-      "thumbnail": "https://i.ytimg.com/vi/2x_eByDTrB4/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-22T21:38:37+00:00",
-      "upload_date": "20261222",
-      "usa_date": "2026-12-22",
-      "usa_time": "04:38 PM EST",
-      "ist_date": "2026-12-23",
-      "ist_time": "03:08 AM IST"
-    },
-    {
-      "video_id": "cAbSftCon78",
-      "title": "TJR 24HR STREAM - BEST MOMENTS",
-      "url": "https://www.youtube.com/watch?v=cAbSftCon78",
-      "thumbnail": "https://i.ytimg.com/vi/cAbSftCon78/hqdefault.jpg",
-      "channel_name": "TJR",
-      "channel_handle": "@TRichesTrades",
-      "published_utc": "2026-12-22T20:47:25+00:00",
-      "upload_date": "20261222",
-      "usa_date": "2026-12-22",
-      "usa_time": "03:47 PM EST",
-      "ist_date": "2026-12-23",
-      "ist_time": "02:17 AM IST"
     }
   ],
   "summary": {
@@ -486,34 +486,34 @@
     "total_views": 0,
     "mvr_eligible_count": 0,
     "estimated_earnings_usd": 0,
-    "total_runs": 48,
-    "last_run_status": "no_new_videos",
-    "last_run_at": "2026-12-31T14:23:49+00:00"
+    "total_runs": 49,
+    "last_run_status": "failed",
+    "last_run_at": "2026-12-31T23:21:21+00:00"
   },
   "pipeline_stages": {
     "discovery": {
-      "status": "done",
-      "detail": "RSS indexed 30 videos — 0 unclipped"
+      "status": "failed",
+      "detail": "YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
     },
     "download": {
-      "status": "skipped",
-      "detail": "No new unclipped videos"
+      "status": "pending",
+      "detail": "Waiting for discovery"
     },
     "scoring": {
-      "status": "skipped",
-      "detail": "No new unclipped videos"
+      "status": "pending",
+      "detail": "Waiting for download"
     },
     "compliance": {
-      "status": "skipped",
-      "detail": "No new unclipped videos"
+      "status": "pending",
+      "detail": "Waiting for clip scoring"
     },
     "editing": {
-      "status": "skipped",
-      "detail": "No new unclipped videos"
+      "status": "pending",
+      "detail": "Waiting for compliance check"
     },
     "storage": {
-      "status": "skipped",
-      "detail": "No new unclipped videos"
+      "status": "pending",
+      "detail": "Target: mega + Browser Player"
     },
     "youtube_upload": {
       "status": "paused",
@@ -522,6 +522,39 @@
   },
   "clips": [],
   "runs": [
+    {
+      "run_id": "run_2026-12-31T23-21-13+00-00",
+      "started_at": "2026-12-31T23:21:13+00:00",
+      "finished_at": "2026-12-31T23:21:21+00:00",
+      "mode": "auto",
+      "dry_run": false,
+      "status": "failed",
+      "source_videos_checked": 0,
+      "clips_extracted": 0,
+      "clips_stored": 0,
+      "clips_uploaded": 0,
+      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
+      "events": [
+        {
+          "time": "2026-12-31T23:21:14+00:00",
+          "level": "info",
+          "step": "mode",
+          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
+        },
+        {
+          "time": "2026-12-31T23:21:18+00:00",
+          "level": "info",
+          "step": "rss",
+          "detail": "📡 RSS scan complete: 2 channel(s), 30 recent video(s) indexed."
+        },
+        {
+          "time": "2026-12-31T23:21:20+00:00",
+          "level": "error",
+          "step": "pipeline",
+          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
+        }
+      ]
+    },
     {
       "run_id": "run_2026-12-31T14-12-15+00-00",
       "started_at": "2026-12-31T14:12:15+00:00",
@@ -2013,39 +2046,6 @@
         },
         {
           "time": "2026-12-21T14:45:49+00:00",
-          "level": "error",
-          "step": "pipeline",
-          "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
-        }
-      ]
-    },
-    {
-      "run_id": "run_2026-12-21T04-57-08+00-00",
-      "started_at": "2026-12-21T04:57:08+00:00",
-      "finished_at": "2026-12-21T04:57:15+00:00",
-      "mode": "auto",
-      "dry_run": false,
-      "status": "failed",
-      "source_videos_checked": 0,
-      "clips_extracted": 0,
-      "clips_stored": 0,
-      "clips_uploaded": 0,
-      "message": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL.",
-      "events": [
-        {
-          "time": "2026-12-21T04:57:09+00:00",
-          "level": "info",
-          "step": "mode",
-          "detail": "🚀 Cloud Machine started | Storage: mega | YouTube upload: deferred (Phase 1)"
-        },
-        {
-          "time": "2026-12-21T04:57:12+00:00",
-          "level": "info",
-          "step": "rss",
-          "detail": "📡 RSS scan complete: 2 channel(s), 15 recent video(s) indexed."
-        },
-        {
-          "time": "2026-12-21T04:57:14+00:00",
           "level": "error",
           "step": "pipeline",
           "detail": "Pipeline error: YouTube bot check blocked GitHub Actions IP ('Sign in to confirm you are not a bot'). Add a valid YOUTUBE_COOKIES secret in GitHub Secrets, or pass a Kick/Instagram/TikTok TJR URL."
